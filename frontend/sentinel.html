@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel Vision | AgroAgent Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-mode" style="display: flex;">
+    <aside class="sidebar" style="width: 260px; height: 100vh; position: fixed;">
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
+                <li class="active"><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
+                <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
+                <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
+                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
+                <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/about"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-circle-info" style="width: 20px;"></i> About Project
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Sentinel <span class="accent">Vision Hub</span></h1>
+            <span class="pill">NASA Earth Data Synchronized</span>
+        </header>
+
+        <div class="card glass"
+            style="height: 500px; padding: 0; overflow: hidden; position: relative; margin-bottom: 2rem;">
+            <div id="sentinel-map" style="height: 100%; width: 100%;"></div>
+            <div class="map-overlay"
+                style="position: absolute; top: 1rem; right: 1rem; z-index: 1000; background: var(--bg-dark); padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+                <h4>GIS Layers</h4>
+                <div style="margin-top: 0.5rem; font-size: 0.8rem;">
+                    <label><input type="checkbox" checked> NDVI Vegetation Index</label><br>
+                    <label><input type="checkbox"> Soil Moisture (NASA)</label><br>
+                    <label><input type="checkbox"> Disease Hotspots (CGIAR)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card glass">
+                <h3>Vegetation Health Trend</h3>
+                <canvas id="ndvi-chart" style="height: 250px;"></canvas>
+            </div>
+            <div class="card glass">
+                <h3>Satellite Scan History</h3>
+                <div style="margin-top: 1rem;">
+                    <div
+                        style="display:flex; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 0.5rem 0;">
+                        <span>L2A Surface Reflectance</span>
+                        <span class="accent">Success</span>
+                    </div>
+                    <div
+                        style="display:flex; justify-content:space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 0.5rem 0;">
+                        <span>SAR Radar Analysis</span>
+                        <span class="accent">Pending</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding: 0.5rem 0;">
+                        <span>Thermal IR Scan</span>
+                        <span class="accent">Complete</span>
+                    </div>
+                </div>
+                <div id="risk-alert"
+                    style="padding: 1rem; background: rgba(0,255,204,0.1); border-radius: 10px; margin-top: 1.5rem;">
+                    <i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Yield Risk: <span
+                        class="accent">LOW</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Map
+            const map = L.map('sentinel-map').setView([0.3476, 32.5825], 13);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+            L.circle([0.3476, 32.5825], { color: '#00ffcc', radius: 500 }).addTo(map).bindPopup("<b>Main Hub</b><br>Health Index: 0.82");
+
+            // Fetch NDVI Chart Data
+            const res = await fetch('/api/charts/sentinel/ndvi');
+            const nData = await res.json();
+
+            const ctx = document.getElementById('ndvi-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: nData.labels,
+                    datasets: [{
+                        label: 'NDVI Index',
+                        data: nData.data,
+                        borderColor: '#00ffcc',
+                        backgroundColor: 'rgba(0, 255, 204, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    scales: { y: { beginAtZero: false, grid: { color: 'rgba(255,255,255,0.05)' } }, x: { grid: { display: false } } }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

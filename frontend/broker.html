@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broker Negotiator | AgroAgent Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-mode" style="display: flex;">
+    <aside class="sidebar" style="width: 260px; height: 100vh; position: fixed;">
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
+                <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
+                <li class="active"><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
+                <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
+                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
+                <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/about"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-circle-info" style="width: 20px;"></i> About Project
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Market <span class="accent">Broker Intelligence</span></h1>
+            <span class="pill">FEWS NET & FAOSTAT Integrated</span>
+        </header>
+
+        <div class="grid-2">
+            <div class="card glass">
+                <h3>Live Market Prices (UGX/kg)</h3>
+                <div id="price-board" style="margin-top: 1rem;">
+                    <div
+                        style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <span>Robusta Coffee</span>
+                        <span class="accent">8,500 <i class="fa-solid fa-arrow-up"></i></span>
+                    </div>
+                    <div
+                        style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <span>Maize Grain</span>
+                        <span class="accent">1,200 <i class="fa-solid fa-arrow-down"></i></span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:0.5rem 0;">
+                        <span>Matooke (Bunch)</span>
+                        <span class="accent">28,500 <i class="fa-solid fa-minus"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <h3>Market Demand Density</h3>
+                <canvas id="demand-chart" style="height: 150px;"></canvas>
+            </div>
+        </div>
+
+        <div class="card glass" style="margin-top: 2rem;">
+            <h3>Price Forecast vs. Seasonal Norms</h3>
+            <canvas id="broker-chart" style="height: 300px;"></canvas>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Main Forecast Chart
+            const ctx = document.getElementById('broker-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Coffee', 'Maize', 'Beans', 'Rice', 'Cocoa'],
+                    datasets: [
+                        { label: 'Forecasted Price Change (%)', data: [12, -5, 8, 2, 15], backgroundColor: 'rgba(0, 255, 204, 0.4)', borderColor: '#00ffcc', borderWidth: 1 },
+                        { label: 'Seasonal 5-Year Avg (%)', data: [5, 2, 4, 1, 10], type: 'line', borderColor: '#3b82f6', borderDash: [5, 5], fill: false }
+                    ]
+                }
+            });
+
+            // Fetch Demand Data from API
+            const res = await fetch('/api/charts/broker/demand');
+            const dData = await res.json();
+
+            // Demand Pie Chart
+            const dCtx = document.getElementById('demand-chart').getContext('2d');
+            new Chart(dCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: dData.labels,
+                    datasets: [{
+                        data: dData.data,
+                        backgroundColor: ['#00ffcc', '#3b82f6', '#f59e0b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { plugins: { legend: { position: 'right', labels: { color: '#fff' } } } }
+            });
+        });
+    </script>
+</body>
+
+</html>

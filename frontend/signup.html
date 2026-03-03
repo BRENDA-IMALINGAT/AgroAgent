@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | AgroAgent Uganda</title>
+    <meta name="description"
+        content="Create your AgroAgent Uganda account and start getting AI-powered agricultural insights.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css">
+</head>
+
+<body>
+    <div class="glass-orb glass-orb-1"></div>
+    <div class="glass-orb glass-orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="topnav">
+        <a href="/home" class="brand">
+            <span class="brand-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/login" class="btn-outline"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        </div>
+    </nav>
+
+    <!-- Signup Form -->
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-logo">🚀</span>
+                <h1>Create Account</h1>
+                <p>Join thousands of farmers using AgroAgent</p>
+            </div>
+
+            <div class="alert alert-error" id="signup-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="signup-error-msg"></span>
+            </div>
+            <div class="alert alert-success" id="signup-success">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="signup-success-msg"></span>
+            </div>
+
+            <form id="signup-form" autocomplete="on">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="signup-name" name="name" placeholder="Musoke Peter" required
+                            autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="signup-email" name="email" placeholder="farmer@example.com" required
+                            autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="signup-password" name="password" placeholder="Min 6 characters"
+                            required autocomplete="new-password" minlength="6">
+                    </div>
+                    <div class="password-strength" id="pw-strength">
+                        <div class="bar" id="pw-bar"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <input type="password" id="signup-confirm" name="confirm" placeholder="Repeat password" required
+                            autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label
+                        style="font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.5;">
+                        <input type="checkbox" id="agree-terms" style="accent-color: var(--primary); margin-top: 3px;"
+                            required>
+                        I agree to the <a href="#" onclick="showTerms(event)"
+                            style="color: var(--primary); text-decoration: none;">Terms of Use</a>&nbsp;and&nbsp;<a
+                            href="#" onclick="showPrivacy(event)"
+                            style="color: var(--primary); text-decoration: none;">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-gradient" id="signup-btn">
+                        <i class="fa-solid fa-user-plus"></i> Create Account
+                    </button>
+                </div>
+            </form>
+
+            <div class="form-footer">
+                Already have an account? <a href="/login">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal-overlay" id="terms-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('terms-modal')">&times;</button>
+            <h2>Terms of Use</h2>
+            <div style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.8;">
+                <p><strong>Effective Date:</strong> January 1, 2026</p>
+                <p style="margin-top: 1rem;">By using AgroAgent Uganda, you agree to the following terms:</p>
+                <p style="margin-top: 0.8rem;"><strong>1. Service Description:</strong> AgroAgent provides AI-driven
+                    agricultural insights, market data, and blockchain-based transaction services for farmers in Uganda.
+                </p>
+                <p style="margin-top: 0.8rem;"><strong>2. User Accounts:</strong> You are responsible for maintaining
+                    the confidentiality of your account credentials. You must provide accurate information during
+                    registration.</p>
+                <p style="margin-top: 0.8rem;"><strong>3. Acceptable Use:</strong> You agree not to misuse the platform,
+                    attempt unauthorized access, or use the service for illegal activities.</p>
+                <p style="margin-top: 0.8rem;"><strong>4. Data & AI Predictions:</strong> AI predictions and market data
+                    are provided as guidance only. AgroAgent does not guarantee specific outcomes from agricultural or
+                    financial recommendations.</p>
+                <p style="margin-top: 0.8rem;"><strong>5. Blockchain Transactions:</strong> On-chain transactions are
+                    irreversible. Ensure you review all details before confirming blockchain operations.</p>
+                <p style="margin-top: 0.8rem;"><strong>6. Modifications:</strong> We reserve the right to update these
+                    terms at any time. Continued use implies acceptance of updated terms.</p>
+                <p style="margin-top: 0.8rem;"><strong>7. Limitation of Liability:</strong> AgroAgent Uganda is provided
+                    "as-is" and we are not liable for losses arising from the use of our AI recommendations.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal-overlay" id="privacy-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('privacy-modal')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <div style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.8;">
+                <p><strong>Effective Date:</strong> January 1, 2026</p>
+                <p style="margin-top: 1rem;">AgroAgent Uganda is committed to protecting your privacy.</p>
+                <p style="margin-top: 0.8rem;"><strong>1. Information We Collect:</strong> We collect your name, email,
+                    and farming-related data to provide personalized recommendations. Voice data is processed in
+                    real-time and not stored permanently.</p>
+                <p style="margin-top: 0.8rem;"><strong>2. How We Use Your Data:</strong> Your data is used exclusively
+                    to power AI recommendations, market analysis, and blockchain governance. We never sell your personal
+                    information.</p>
+                <p style="margin-top: 0.8rem;"><strong>3. Data Security:</strong> All data is encrypted in transit and
+                    at rest. Blockchain identities use decentralized identifiers (DIDs) for added security.</p>
+                <p style="margin-top: 0.8rem;"><strong>4. Cookies:</strong> We use minimal cookies for session
+                    management. No third-party tracking cookies are used.</p>
+                <p style="margin-top: 0.8rem;"><strong>5. Your Rights:</strong> You can request data deletion, export
+                    your data, or opt out of email notifications at any time from the Settings page.</p>
+                <p style="margin-top: 0.8rem;"><strong>6. Contact:</strong> For privacy concerns, email us at
+                    privacy@agroagent.ug.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTerms(e) { e.preventDefault(); window.open('/terms', '_blank'); }
+        function showPrivacy(e) { e.preventDefault(); window.open('/privacy', '_blank'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+        // Close modals on backdrop click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.classList.remove('show');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // If already logged in, redirect to dashboard
+            const token = localStorage.getItem('agro_token');
+            if (token) {
+                window.location.href = '/dashboard';
+                return;
+            }
+
+            const form = document.getElementById('signup-form');
+            const errBox = document.getElementById('signup-error');
+            const errMsg = document.getElementById('signup-error-msg');
+            const successBox = document.getElementById('signup-success');
+            const successMsg = document.getElementById('signup-success-msg');
+            const btn = document.getElementById('signup-btn');
+            const pwInput = document.getElementById('signup-password');
+            const pwBar = document.getElementById('pw-bar');
+
+            // Password strength meter
+            pwInput.addEventListener('input', () => {
+                const pw = pwInput.value;
+                pwBar.className = 'bar';
+                if (pw.length === 0) return;
+                if (pw.length < 6) { pwBar.classList.add('weak'); }
+                else if (pw.length < 10 || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) { pwBar.classList.add('medium'); }
+                else { pwBar.classList.add('strong'); }
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errBox.classList.remove('show');
+                successBox.classList.remove('show');
+
+                const name = document.getElementById('signup-name').value.trim();
+                const email = document.getElementById('signup-email').value.trim();
+                const password = document.getElementById('signup-password').value;
+                const confirm = document.getElementById('signup-confirm').value;
+                const agreed = document.getElementById('agree-terms').checked;
+
+                // Validation
+                if (!name || !email || !password || !confirm) {
+                    showError('Please fill in all fields.');
+                    return;
+                }
+                if (password.length < 6) {
+                    showError('Password must be at least 6 characters.');
+                    return;
+                }
+                if (password !== confirm) {
+                    showError('Passwords do not match.');
+                    return;
+                }
+                if (!agreed) {
+                    showError('You must agree to the Terms of Use and Privacy Policy.');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner"></span> Creating account...';
+
+                try {
+                    const res = await fetch('/api/auth/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ full_name: name, email, password })
+                    });
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        showError(data.error || 'Registration failed.');
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+                        return;
+                    }
+
+                    // Save token and user
+                    localStorage.setItem('agro_token', data.token);
+                    localStorage.setItem('agro_user', JSON.stringify(data.user));
+
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Account Created!';
+                    successMsg.textContent = 'Account created successfully! Redirecting...';
+                    successBox.classList.add('show');
+
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1000);
+
+                } catch (err) {
+                    showError('Connection error. Is the backend running?');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+                }
+            });
+
+            function showError(msg) {
+                errMsg.textContent = msg;
+                errBox.classList.add('show');
+                successBox.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+
+</html>

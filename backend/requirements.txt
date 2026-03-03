@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+web3
+requests
+python-dotenv
+openai
+numpy
+pillow
+tensorflow
+scikit-learn
+pandas
+jupyter
+matplotlib
+seaborn
+joblib

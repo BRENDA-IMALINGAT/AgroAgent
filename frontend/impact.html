@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact & Sustainability | AgroAgent Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-mode" style="display: flex;">
+    <aside class="sidebar" style="width: 260px; height: 100vh; position: fixed;">
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
+                <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
+                <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
+                <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
+                <li class="active"><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
+                <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/about"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-circle-info" style="width: 20px;"></i> About Project
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Sustainability <span class="accent">Impact Dashboard</span></h1>
+            <span class="pill">World Bank SDG Tracker</span>
+        </header>
+
+        <div class="grid-3">
+            <div class="card glass">
+                <h3>Zero Hunger (SDG 2)</h3>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">88.4%</div>
+                <div class="progress-bar" style="height: 6px; margin-top: 1rem;">
+                    <div class="fill" style="width: 88%"></div>
+                </div>
+            </div>
+            <div class="card glass">
+                <h3>Climate Action (SDG 13)</h3>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--secondary);">74.2%</div>
+                <div class="progress-bar" style="height: 6px; margin-top: 1rem;">
+                    <div class="fill" style="width: 74%; background: var(--secondary);"></div>
+                </div>
+            </div>
+            <div class="card glass">
+                <h3>Responsible Consum. (SDG 12)</h3>
+                <div style="font-size: 2rem; font-weight: 800; color: #f59e0b;">96.1%</div>
+                <div class="progress-bar" style="height: 6px; margin-top: 1rem;">
+                    <div class="fill" style="width: 96%; background: #f59e0b;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 2rem;">
+            <div class="card glass">
+                <h3>Eco-Compliance Radar</h3>
+                <canvas id="impact-radar" style="height: 300px;"></canvas>
+            </div>
+            <div class="card glass">
+                <h3>Sustainability Benchmarks (CGIAR)</h3>
+                <canvas id="impact-bar" style="height: 300px;"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Radar Chart
+            const rCtx = document.getElementById('impact-radar').getContext('2d');
+            new Chart(rCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Soil Health', 'Water Efficiency', 'Pest Control', 'Economic Return', 'Social Equity'],
+                    datasets: [{
+                        label: 'Current Cycle',
+                        data: [85, 92, 70, 75, 90],
+                        borderColor: '#00ffcc',
+                        backgroundColor: 'rgba(0, 255, 204, 0.2)',
+                    }]
+                }
+            });
+
+            // Fetch SDG data for comparison
+            const res = await fetch('/api/charts/impact/sdg');
+            const iData = await res.json();
+
+            // Bar Chart
+            const bCtx = document.getElementById('impact-bar').getContext('2d');
+            new Chart(bCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Wheat', 'Maize', 'Rice', 'Beans'],
+                    datasets: [
+                        { label: 'Yield vs Benchmark (t/ha)', data: [3.2, 4.5, 2.8, 1.9], backgroundColor: 'rgba(59, 130, 246, 0.6)' },
+                        { label: 'CGIAR Target', data: [4.0, 5.0, 3.5, 2.5], backgroundColor: 'rgba(255, 255, 255, 0.1)' }
+                    ]
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

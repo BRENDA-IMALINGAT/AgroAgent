@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linguist Hub | AgroAgent Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-mode" style="display: flex;">
+    <aside class="sidebar" style="width: 260px; height: 100vh; position: fixed;">
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li class="active"><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a>
+                </li>
+                <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
+                <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
+                <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
+                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
+                <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/about"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-circle-info" style="width: 20px;"></i> About Project
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Linguist <span class="accent">Regional Hub</span></h1>
+            <span class="pill">Luganda & Swahili Neural Engine</span>
+        </header>
+
+        <div class="grid-2">
+            <div class="card glass">
+                <h3>Native Language Interface</h3>
+                <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+                    <select id="ling-lang" class="pill btn-sm"
+                        style="background: rgba(255,255,255,0.1); color: white; border: none;">
+                        <option value="Luganda">Luganda</option>
+                        <option value="English">English</option>
+                        <option value="Swahili">Swahili</option>
+                    </select>
+                    <button class="btn-icon"
+                        style="background: var(--gradient); border: none; width: 45px; height: 45px; border-radius: 50%;"><i
+                            class="fa-solid fa-microphone"></i></button>
+                </div>
+                <div class="chat-input-area"
+                    style="background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 12px; display: flex; gap: 0.5rem;">
+                    <input type="text" id="hub-text" placeholder="Enquiry in native language..."
+                        style="flex:1; background: transparent; border: none; color: white; outline: none;">
+                    <button class="btn-icon" id="hub-send" style="color: var(--primary);"><i
+                            class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div id="hub-result" class="glass"
+                    style="margin-top: 1.5rem; padding: 1rem; border-radius: 12px; display: none; background: rgba(0, 255, 204, 0.05); border: 1px solid rgba(0, 255, 204, 0.2);">
+                    <div
+                        style="font-size: 0.75rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Agent Response</div>
+                    <div id="hub-response-text" style="font-size: 0.95rem; line-height: 1.5;"></div>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <h3>NLP Intent Distribution</h3>
+                <canvas id="intent-chart" style="height: 180px;"></canvas>
+            </div>
+        </div>
+
+        <div class="card glass" style="margin-top: 2rem;">
+            <h3>Linguistic Confidence Scores</h3>
+            <canvas id="confidence-chart" style="height: 250px;"></canvas>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intent Chart
+            const iCtx = document.getElementById('intent-chart').getContext('2d');
+            new Chart(iCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Market Info', 'Disease Diagnosis', 'DAO Voting', 'General'],
+                    datasets: [{
+                        data: [45, 30, 15, 10],
+                        backgroundColor: ['#00ffcc', '#3b82f6', '#8b5cf6', '#f59e0b']
+                    }]
+                },
+                options: { plugins: { legend: { display: false } } }
+            });
+
+            // Confidence Chart
+            const cCtx = document.getElementById('confidence-chart').getContext('2d');
+            new Chart(cCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
+                    datasets: [{
+                        label: 'Luganda NLP Accuracy',
+                        data: [82, 85, 84, 89, 93],
+                        borderColor: '#00ffcc',
+                        tension: 0.3,
+                        fill: false
+                    }]
+                }
+            });
+
+            // Process Inquiry
+            const sendBtn = document.getElementById('hub-send');
+            const input = document.getElementById('hub-text');
+            const resultArea = document.getElementById('hub-result');
+            const resultText = document.getElementById('hub-response-text');
+            const langSelect = document.getElementById('ling-lang');
+
+            sendBtn.onclick = async () => {
+                const query = input.value.trim();
+                if (!query) return;
+
+                resultArea.style.display = 'block';
+                resultText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+
+                try {
+                    const params = new URLSearchParams({
+                        query: query,
+                        lang: langSelect.value
+                    });
+                    const res = await fetch(`/linguist/text-query?${params}`, { method: 'POST' });
+                    const data = await res.json();
+
+                    if (data.results && data.results.response) {
+                        // Basic markdown-like replacement for links and bold
+                        let formatted = data.results.response
+                            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                            .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: var(--primary);">$1</a>')
+                            .replace(/\n/g, '<br>');
+                        resultText.innerHTML = formatted;
+                    } else {
+                        resultText.textContent = "Could not process inquiry.";
+                    }
+                } catch (e) {
+                    resultText.textContent = "Error communicating with Linguist Hub.";
+                }
+            };
+
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendBtn.click();
+            });
+        });
+    </script>
+</body>
+
+</html>

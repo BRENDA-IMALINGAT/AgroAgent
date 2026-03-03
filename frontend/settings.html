@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | AgroAgent Uganda</title>
+    <meta name="description" content="Manage your AgroAgent Uganda account settings.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css">
+</head>
+
+<body>
+    <div class="glass-orb glass-orb-1"></div>
+    <div class="glass-orb glass-orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="topnav">
+        <a href="/home" class="brand">
+            <span class="brand-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions">
+            <a href="/dashboard" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+            <button class="btn-gradient" onclick="logout()" id="logout-btn"><i
+                    class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </nav>
+
+    <!-- Settings -->
+    <div class="settings-page">
+        <div class="settings-container">
+            <h1><i class="fa-solid fa-gear" style="color: var(--primary);"></i> Settings</h1>
+
+            <!-- Profile Summary -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-user-circle"></i> Profile</h2>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem 0;">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; color: #020617;"
+                        id="avatar-initial">?</div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 1.05rem;" id="profile-name">Loading...</div>
+                        <div style="font-size: 0.8rem; color: var(--text-dim);" id="profile-email">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Change Email -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-envelope"></i> Change Email</h2>
+                <div class="alert alert-error" id="email-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="email-error-msg"></span>
+                </div>
+                <div class="alert alert-success" id="email-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="email-success-msg"></span>
+                </div>
+                <form id="email-form">
+                    <div class="form-group">
+                        <label for="new-email">New Email Address</label>
+                        <input type="email" id="new-email" placeholder="new-email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email-password">Current Password</label>
+                        <input type="password" id="email-password" placeholder="Verify your identity" required>
+                    </div>
+                    <button type="submit" class="btn-save" id="email-btn">
+                        <i class="fa-solid fa-floppy-disk"></i> Update Email
+                    </button>
+                </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-lock"></i> Change Password</h2>
+                <div class="alert alert-error" id="pw-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="pw-error-msg"></span>
+                </div>
+                <div class="alert alert-success" id="pw-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="pw-success-msg"></span>
+                </div>
+                <form id="password-form">
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" placeholder="Enter current password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="set-new-password">New Password</label>
+                        <input type="password" id="set-new-password" placeholder="Min 6 characters" required
+                            minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="set-confirm-password">Confirm New Password</label>
+                        <input type="password" id="set-confirm-password" placeholder="Repeat new password" required>
+                    </div>
+                    <button type="submit" class="btn-save" id="pw-btn">
+                        <i class="fa-solid fa-key"></i> Update Password
+                    </button>
+                </form>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-bell"></i> Notifications</h2>
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Email Notifications</div>
+                        <div class="toggle-desc">Receive alerts about market changes, crop health, and DAO proposals
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Legal -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-scale-balanced"></i> Legal</h2>
+                <ul class="link-list">
+                    <li>
+                        <a href="/terms">
+                            <span>Terms of Use</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/privacy">
+                            <span>Privacy Policy</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-section" style="border-color: rgba(239, 68, 68, 0.3);">
+                <h2 style="color: #fca5a5;"><i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i>
+                    Danger Zone</h2>
+                <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.75rem;">Permanently sign out of
+                    your account on this device.</p>
+                <button class="btn-danger" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal-overlay" id="terms-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('terms-modal')">&times;</button>
+            <h2>Terms of Use</h2>
+            <div style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.8;">
+                <p><strong>Effective Date:</strong> January 1, 2026</p>
+                <p style="margin-top: 1rem;">By using AgroAgent Uganda, you agree to the following terms:</p>
+                <p style="margin-top: 0.8rem;"><strong>1. Service Description:</strong> AgroAgent provides AI-driven
+                    agricultural insights, market data, and blockchain-based transaction services for farmers in Uganda.
+                </p>
+                <p style="margin-top: 0.8rem;"><strong>2. User Accounts:</strong> You are responsible for maintaining
+                    the confidentiality of your account credentials. You must provide accurate information during
+                    registration.</p>
+                <p style="margin-top: 0.8rem;"><strong>3. Acceptable Use:</strong> You agree not to misuse the platform,
+                    attempt unauthorized access, or use the service for illegal activities.</p>
+                <p style="margin-top: 0.8rem;"><strong>4. Data & AI Predictions:</strong> AI predictions and market data
+                    are provided as guidance only. AgroAgent does not guarantee specific outcomes.</p>
+                <p style="margin-top: 0.8rem;"><strong>5. Blockchain Transactions:</strong> On-chain transactions are
+                    irreversible. Ensure you review all details before confirming.</p>
+                <p style="margin-top: 0.8rem;"><strong>6. Modifications:</strong> We reserve the right to update these
+                    terms at any time.</p>
+                <p style="margin-top: 0.8rem;"><strong>7. Limitation of Liability:</strong> AgroAgent is provided
+                    "as-is" without warranties.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal-overlay" id="privacy-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('privacy-modal')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <div style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.8;">
+                <p><strong>Effective Date:</strong> January 1, 2026</p>
+                <p style="margin-top: 1rem;">AgroAgent Uganda is committed to protecting your privacy.</p>
+                <p style="margin-top: 0.8rem;"><strong>1. Information We Collect:</strong> Name, email, and farming data
+                    for personalized AI recommendations.</p>
+                <p style="margin-top: 0.8rem;"><strong>2. How We Use It:</strong> Exclusively for AI analysis, market
+                    insights, and governance features. We never sell your data.</p>
+                <p style="margin-top: 0.8rem;"><strong>3. Data Security:</strong> Encrypted in transit and at rest.
+                    Blockchain identities use DIDs.</p>
+                <p style="margin-top: 0.8rem;"><strong>4. Cookies:</strong> Minimal session cookies only. No third-party
+                    tracking.</p>
+                <p style="margin-top: 0.8rem;"><strong>5. Your Rights:</strong> Request deletion, data export, or opt
+                    out of notifications anytime.</p>
+                <p style="margin-top: 0.8rem;"><strong>6. Contact:</strong> privacy@agroagent.ug</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTerms(e) { e.preventDefault(); document.getElementById('terms-modal').classList.add('show'); }
+        function showPrivacy(e) { e.preventDefault(); document.getElementById('privacy-modal').classList.add('show'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+        document.querySelectorAll('.modal-overlay').forEach(o => {
+            o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('show'); });
+        });
+
+        function logout() {
+            localStorage.removeItem('agro_token');
+            localStorage.removeItem('agro_user');
+            window.location.href = '/login';
+        }
+
+        function getToken() {
+            return localStorage.getItem('agro_token');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = getToken();
+            if (!token) {
+                window.location.href = '/login';
+                return;
+            }
+
+            // Load profile
+            const user = JSON.parse(localStorage.getItem('agro_user') || 'null');
+            if (user) {
+                document.getElementById('profile-name').textContent = user.full_name || user.email;
+                document.getElementById('profile-email').textContent = user.email;
+                document.getElementById('avatar-initial').textContent = (user.full_name || 'U')[0].toUpperCase();
+                if (user.email_notifications !== undefined) {
+                    document.getElementById('notif-toggle').checked = user.email_notifications;
+                }
+            }
+
+            // === Change Email ===
+            const emailForm = document.getElementById('email-form');
+            const emailErr = document.getElementById('email-error');
+            const emailErrMsg = document.getElementById('email-error-msg');
+            const emailOk = document.getElementById('email-success');
+            const emailOkMsg = document.getElementById('email-success-msg');
+
+            emailForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                emailErr.classList.remove('show');
+                emailOk.classList.remove('show');
+
+                const newEmail = document.getElementById('new-email').value.trim();
+                const password = document.getElementById('email-password').value;
+
+                if (!newEmail || !password) { showAlert(emailErr, emailErrMsg, 'Fill in all fields.'); return; }
+
+                const btn = document.getElementById('email-btn');
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner"></span> Updating...';
+
+                try {
+                    const res = await fetch('/api/settings/email', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify({ new_email: newEmail, password })
+                    });
+                    const data = await res.json();
+
+                    if (!data.success && !data.message) {
+                        showAlert(emailErr, emailErrMsg, data.error || 'Update failed.');
+                    } else if (data.success) {
+                        showAlert(emailOk, emailOkMsg, data.message || 'Email updated!');
+                        if (data.token) localStorage.setItem('agro_token', data.token);
+                        const u = JSON.parse(localStorage.getItem('agro_user') || '{}');
+                        u.email = newEmail;
+                        localStorage.setItem('agro_user', JSON.stringify(u));
+                        document.getElementById('profile-email').textContent = newEmail;
+                        emailForm.reset();
+                    } else {
+                        showAlert(emailErr, emailErrMsg, data.error || 'Update failed.');
+                    }
+                } catch (err) {
+                    showAlert(emailErr, emailErrMsg, 'Connection error.');
+                }
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Email';
+            });
+
+            // === Change Password ===
+            const pwForm = document.getElementById('password-form');
+            const pwErr = document.getElementById('pw-error');
+            const pwErrMsg = document.getElementById('pw-error-msg');
+            const pwOk = document.getElementById('pw-success');
+            const pwOkMsg = document.getElementById('pw-success-msg');
+
+            pwForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                pwErr.classList.remove('show');
+                pwOk.classList.remove('show');
+
+                const current = document.getElementById('current-password').value;
+                const newPw = document.getElementById('set-new-password').value;
+                const confirm = document.getElementById('set-confirm-password').value;
+
+                if (!current || !newPw || !confirm) { showAlert(pwErr, pwErrMsg, 'Fill in all fields.'); return; }
+                if (newPw.length < 6) { showAlert(pwErr, pwErrMsg, 'New password must be at least 6 characters.'); return; }
+                if (newPw !== confirm) { showAlert(pwErr, pwErrMsg, 'Passwords do not match.'); return; }
+
+                const btn = document.getElementById('pw-btn');
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner"></span> Updating...';
+
+                try {
+                    const res = await fetch('/api/settings/password', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify({ current_password: current, new_password: newPw })
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        showAlert(pwOk, pwOkMsg, data.message || 'Password updated!');
+                        pwForm.reset();
+                    } else {
+                        showAlert(pwErr, pwErrMsg, data.error || 'Update failed.');
+                    }
+                } catch (err) {
+                    showAlert(pwErr, pwErrMsg, 'Connection error.');
+                }
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-key"></i> Update Password';
+            });
+
+            // === Notification Toggle ===
+            const notifToggle = document.getElementById('notif-toggle');
+            notifToggle.addEventListener('change', async () => {
+                try {
+                    const res = await fetch('/api/settings/notifications', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify({ enabled: notifToggle.checked })
+                    });
+                    const data = await res.json();
+                    // Update local user
+                    const u = JSON.parse(localStorage.getItem('agro_user') || '{}');
+                    u.email_notifications = notifToggle.checked;
+                    localStorage.setItem('agro_user', JSON.stringify(u));
+                } catch (err) {
+                    console.error('Notification toggle error:', err);
+                }
+            });
+
+            function showAlert(box, msgEl, msg) {
+                msgEl.textContent = msg;
+                box.classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>

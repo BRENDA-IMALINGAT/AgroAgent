@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgroAgent Uganda</title>
+    <meta name="description"
+        content="Log in to your AgroAgent Uganda dashboard to access AI crop insights and market data.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css">
+</head>
+
+<body>
+    <div class="glass-orb glass-orb-1"></div>
+    <div class="glass-orb glass-orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="topnav">
+        <a href="/home" class="brand">
+            <span class="brand-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/signup" class="btn-gradient"><i class="fa-solid fa-rocket"></i> Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-logo">🌱</span>
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your AgroAgent dashboard</p>
+            </div>
+
+            <div class="alert alert-error" id="login-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="login-error-msg"></span>
+            </div>
+
+            <form id="login-form" autocomplete="on">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="login-email" name="email" placeholder="farmer@example.com" required
+                            autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password"
+                            required autocomplete="current-password">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label
+                        style="font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: center; gap: 0.4rem;">
+                        <input type="checkbox" id="remember-me" style="accent-color: var(--primary);">
+                        Remember me
+                    </label>
+                    <a href="/forgot-password">Forgot password?</a>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-gradient" id="login-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                    </button>
+                </div>
+            </form>
+
+            <div class="form-footer">
+                Don't have an account? <a href="/signup">Create one here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // If already logged in, redirect to dashboard
+            const token = localStorage.getItem('agro_token');
+            if (token) {
+                window.location.href = '/dashboard';
+                return;
+            }
+
+            const form = document.getElementById('login-form');
+            const errBox = document.getElementById('login-error');
+            const errMsg = document.getElementById('login-error-msg');
+            const btn = document.getElementById('login-btn');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errBox.classList.remove('show');
+
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value;
+
+                if (!email || !password) {
+                    showError('Please fill in all fields.');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner"></span> Signing in...';
+
+                try {
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        showError(data.error || 'Login failed.');
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
+                        return;
+                    }
+
+                    // Save token and user
+                    localStorage.setItem('agro_token', data.token);
+                    localStorage.setItem('agro_user', JSON.stringify(data.user));
+
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Success!';
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 500);
+
+                } catch (err) {
+                    showError('Connection error. Is the backend running?');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
+                }
+            });
+
+            function showError(msg) {
+                errMsg.textContent = msg;
+                errBox.classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>

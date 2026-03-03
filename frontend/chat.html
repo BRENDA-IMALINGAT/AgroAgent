@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | AgroAgent Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-mode" style="display: flex;">
+    <aside class="sidebar" style="width: 260px; height: 100vh; position: fixed;">
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
+                <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
+                <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
+                <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
+                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
+                <li class="active"><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/about"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-circle-info" style="width: 20px;"></i> About Project
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content"
+        style="margin-left: 260px; padding: 2rem; width: 100%; display: flex; flex-direction: column;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Super Agent <span class="accent">Orchestrator</span></h1>
+            <span class="pill">Cross-Domain Reasoning Active</span>
+        </header>
+
+        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; flex: 1;">
+            <div class="card glass" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+                <div id="chat-messages"
+                    style="flex:1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="msg bot"
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; align-self: flex-start; max-width: 80%;">
+                        System initialized. I have access to Sentinel (GIS), Broker (Markets), and Trust (Blockchain)
+                        modules. How can I assist?
+                    </div>
+                </div>
+                <div style="padding: 1.5rem; border-top: 1px solid var(--glass-border); display: flex; gap: 1rem;">
+                    <input type="text" id="user-input" placeholder="Type complex analytical query..."
+                        style="flex:1; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; color: white; outline: none;">
+                    <button id="send-btn"
+                        style="background: var(--gradient); border: none; border-radius: 12px; width: 50px; cursor: pointer; color: black;"><i
+                            class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="card glass">
+                    <h3>Orchestration Load</h3>
+                    <canvas id="load-chart" style="height: 150px;"></canvas>
+                </div>
+                <div class="card glass">
+                    <h3>Agent Status</h3>
+                    <div style="margin-top: 1rem; font-size: 0.85rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Sentinel</span> <span style="color: var(--primary);">ACTIVE</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Broker</span> <span style="color: var(--primary);">ACTIVE</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Trust</span> <span style="color: var(--primary);">SYNCING</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('load-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['Sentinel', 'Broker', 'Trust', 'Linguist'],
+                    datasets: [{
+                        data: [11, 16, 7, 14],
+                        backgroundColor: ['rgba(0,255,204,0.5)', 'rgba(59,130,246,0.5)', 'rgba(139,92,246,0.5)', 'rgba(245,158,11,0.5)']
+                    }]
+                },
+                options: { plugins: { legend: { display: false } }, scales: { r: { grid: { color: 'rgba(255,255,255,0.1)' } } } }
+            });
+
+            const sendBtn = document.getElementById('send-btn');
+            const input = document.getElementById('user-input');
+            const messages = document.getElementById('chat-messages');
+
+            sendBtn.onclick = async () => {
+                const query = input.value.trim();
+                if (!query) return;
+
+                // Add User Message
+                const userMsg = document.createElement('div');
+                userMsg.style.cssText = "background: var(--gradient); padding: 1rem; border-radius: 15px; align-self: flex-end; max-width: 80%; color: black; font-weight: 500; margin-bottom: 0.5rem;";
+                userMsg.textContent = query;
+                messages.appendChild(userMsg);
+                input.value = '';
+                messages.scrollTop = messages.scrollHeight;
+
+                // Add Loading Indicator
+                const botMsg = document.createElement('div');
+                botMsg.style.cssText = "background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; align-self: flex-start; max-width: 80%; margin-bottom: 0.5rem;";
+                botMsg.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Reasoning...';
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+
+                try {
+                    const params = new URLSearchParams({
+                        query: query,
+                        farmer_id: "demo_farmer"
+                    });
+                    const res = await fetch(`/chat/query?${params}`, { method: 'POST' });
+                    const data = await res.json();
+
+                    if (data.response) {
+                        // Standardize links/bolding
+                        let formatted = data.response
+                            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                            .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: var(--primary);">$1</a>')
+                            .replace(/\n/g, '<br>');
+                        botMsg.innerHTML = formatted;
+                    } else {
+                        botMsg.textContent = "I'm currently recalibrating my neural paths. Please try again soon.";
+                    }
+                } catch (e) {
+                    botMsg.textContent = "Connection to orchestrator lost. Retrying...";
+                }
+                messages.scrollTop = messages.scrollHeight;
+            };
+
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendBtn.click();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgroAgent Uganda</title>
+    <meta name="description"
+        content="AgroAgent Uganda Dashboard — AI-powered crop diagnostics, market intelligence, and blockchain governance.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-mode">
+    <div class="glass-bg"></div>
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </div>
+        <nav>
+            <ul>
+                <li class="active"><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
+                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
+                <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
+                <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
+                <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
+                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
+                <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;"
+                onmouseover="this.style.color='var(--primary)'; this.style.background='rgba(0,255,204,0.06)'"
+                onmouseout="this.style.color='var(--text-dim)'; this.style.background='transparent'">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/about"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;"
+                onmouseover="this.style.color='var(--primary)'; this.style.background='rgba(0,255,204,0.06)'"
+                onmouseout="this.style.color='var(--text-dim)'; this.style.background='transparent'">
+                <i class="fa-solid fa-circle-info" style="width: 20px;"></i> About Project
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;"
+                onmouseover="this.style.color='var(--primary)'; this.style.background='rgba(0,255,204,0.06)'"
+                onmouseout="this.style.color='var(--text-dim)'; this.style.background='transparent'">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+            <button onclick="dashLogout()"
+                style="color: #fca5a5; background: rgba(239,68,68,0.08); border: none; font-family: inherit; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; cursor: pointer; transition: all 0.2s; width: 100%; text-align: left;"
+                onmouseover="this.style.background='rgba(239,68,68,0.15)'"
+                onmouseout="this.style.background='rgba(239,68,68,0.08)'">
+                <i class="fa-solid fa-right-from-bracket" style="width: 20px;"></i> Sign Out
+            </button>
+        </div>
+        <div class="identity">
+            <div class="did-badge">DID: 0xAgro...F42</div>
+            <div class="credit-score">
+                <span class="label">Credit Score</span>
+                <span class="score">742</span>
+            </div>
+            <div style="margin-top: 0.6rem; font-size: 0.75rem; color: var(--text-dim);">
+                Signed in as: <strong id="sidebar-user" style="color: var(--primary);"></strong>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Home Dashboard View -->
+        <section id="dashboard" class="view active">
+            <header>
+                <h1>AgroAgent <span class="accent">Uganda</span></h1>
+                <div class="status-bar">
+                    <span class="status-pill online">System: Online</span>
+                    <span class="status-pill blockchain">Mainnet: Active</span>
+                </div>
+            </header>
+
+            <section id="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Total Earnings</h3>
+                    <p class="value">UGX 4,250,000</p>
+                    <span class="trend up">+12.5% this month</span>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Active Negotiators</h3>
+                    <p class="value">3 Agents</p>
+                    <span class="trend">Maize, Matooke, Coffee</span>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Impact Score</h3>
+                    <p class="value">A+</p>
+                    <span class="trend">SDG: Zero Hunger</span>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Carbon Credits</h3>
+                    <p class="value">12.4 tCO2e</p>
+                    <span class="trend up">+2.1 recently</span>
+                </div>
+            </section>
+
+            <!-- Overview Charts Section -->
+            <div class="grid-2"
+                style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="card glass" style="padding: 1.5rem;">
+                    <h3>Performance Overview</h3>
+                    <canvas id="overview-chart" style="height: 250px;"></canvas>
+                </div>
+                <div class="card glass" style="padding: 1.5rem;">
+                    <h3>Impact Distribution</h3>
+                    <canvas id="impact-dist-chart" style="height: 250px;"></canvas>
+                </div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', async () => {
+                    // Fetch Overview Activity
+                    const oRes = await fetch('/api/charts/overview/activity');
+                    const oData = await oRes.json();
+
+                    const oCtx = document.getElementById('overview-chart').getContext('2d');
+                    new Chart(oCtx, {
+                        type: 'line',
+                        data: {
+                            labels: oData.labels,
+                            datasets: [{
+                                label: 'Activity Index',
+                                data: oData.data,
+                                borderColor: '#00ffcc',
+                                backgroundColor: 'rgba(0, 255, 204, 0.1)',
+                                fill: true,
+                                tension: 0.4
+                            }]
+                        }
+                    });
+
+                    // Fetch Impact distribution
+                    const iRes = await fetch('/api/charts/impact/sdg');
+                    const iData = await iRes.json();
+
+                    const iCtx = document.getElementById('impact-dist-chart').getContext('2d');
+                    new Chart(iCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: iData.labels,
+                            datasets: [{
+                                data: iData.data,
+                                backgroundColor: ['#00ffcc', '#3b82f6', '#8b5cf6'],
+                                borderWidth: 0
+                            }]
+                        },
+                        options: {
+                            plugins: {
+                                legend: { position: 'bottom', labels: { color: '#fff' } }
+                            }
+                        }
+                    });
+                });
+            </script>
+
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="/static/app.js"></script>
+    <script>
+        // Auth gate: redirect to login if not authenticated
+        (function () {
+            const token = localStorage.getItem('agro_token');
+            if (!token) {
+                window.location.href = '/login';
+                return;
+            }
+            const user = JSON.parse(localStorage.getItem('agro_user') || 'null');
+            if (user) {
+                const el = document.getElementById('sidebar-user');
+                if (el) el.textContent = user.full_name || user.email;
+            }
+        })();
+
+        function dashLogout() {
+            localStorage.removeItem('agro_token');
+            localStorage.removeItem('agro_user');
+            window.location.href = '/login';
+        }
+
+        function switchView(viewId, el) {
+            // Don't follow the # href, just switch views programmatically
+            if (el) el.blur();
+            const navLinks = document.querySelectorAll('nav a');
+            const views = document.querySelectorAll('.view');
+
+            views.forEach(view => {
+                if (view.id === viewId) view.classList.add('active');
+                else view.classList.remove('active');
+            });
+
+            navLinks.forEach(l => {
+                l.parentElement.classList.remove('active');
+                if (l.getAttribute('href') === '#' + viewId) l.parentElement.classList.add('active');
+            });
+
+            // Fix for Leaflet Map
+            if (viewId === 'sentinel-view' && typeof map !== 'undefined') {
+                setTimeout(() => { map.invalidateSize(); }, 200);
+            }
+        }
+    </script>
+</body>
+
+</html>

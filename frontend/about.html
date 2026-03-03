@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | AgroAgent Uganda</title>
+    <meta name="description"
+        content="Learn about AgroAgent Uganda — our mission, technology, and impact on Ugandan agriculture.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css">
+</head>
+
+<body>
+    <div class="glass-orb glass-orb-1"></div>
+    <div class="glass-orb glass-orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="topnav">
+        <a href="/home" class="brand">
+            <span class="brand-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/home">Home</a></li>
+            <li><a href="/about" class="active">About</a></li>
+            <li id="dash-link" style="display: none;"><a href="/dashboard">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions">
+            <a href="/login" class="btn-outline"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a href="/signup" class="btn-gradient"><i class="fa-solid fa-rocket"></i> Get Started</a>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <h1>About <span style="color: var(--primary);">AgroAgent Uganda</span></h1>
+        <p>We're building an autonomous agri-blockchain ecosystem that leverages AI agents, satellite imagery, and smart
+            contracts to transform smallholder farming in Uganda.</p>
+    </section>
+
+    <!-- About Content -->
+    <div class="about-content">
+
+        <div class="about-block">
+            <h2><i class="fa-solid fa-bullseye" style="color: var(--primary);"></i> Our Mission</h2>
+            <p>Ugandan smallholder farmers — who make up over 70% of the country's workforce — face critical challenges:
+                unpredictable crop diseases, volatile market prices, and limited access to financial services. AgroAgent
+                Uganda was created to solve these problems through cutting-edge technology.</p>
+            <p style="margin-top: 0.8rem;">Our mission is to provide every farmer with an AI-powered assistant that
+                speaks their language, monitors their fields from space, negotiates fair market prices, and ensures
+                transparent transactions through blockchain technology.</p>
+        </div>
+
+        <div class="about-block">
+            <h2><i class="fa-solid fa-microchip" style="color: var(--primary);"></i> Technology Stack</h2>
+            <ul>
+                <li><strong>Linguist Agent:</strong> NLP-powered bilingual engine supporting Luganda and English, with
+                    voice recognition and intent classification using custom ML models.</li>
+                <li><strong>Sentinel Vision:</strong> Satellite and drone imagery analysis using CNN-based models for
+                    disease detection, NDVI monitoring, and yield prediction.</li>
+                <li><strong>Broker Negotiator:</strong> ML-powered market intelligence with RandomForest price
+                    predictions, autonomous deal negotiation, and real-time inventory tracking.</li>
+                <li><strong>Trust Blockchain:</strong> Ethereum-based smart contracts for escrow payments, decentralized
+                    identity (DID), credit scoring, and on-chain governance (DAO).</li>
+                <li><strong>Impact Tracker:</strong> SDG alignment metrics, carbon credit calculations, and
+                    sustainability scoring aligned with UN frameworks.</li>
+                <li><strong>AI Orchestrator:</strong> Central assistant that routes queries to specialized agents for
+                    unified, context-aware responses.</li>
+            </ul>
+        </div>
+
+        <div class="about-block">
+            <h2><i class="fa-solid fa-earth-africa" style="color: var(--primary);"></i> Impact & SDGs</h2>
+            <p>AgroAgent Uganda is aligned with the United Nations Sustainable Development Goals:</p>
+            <ul style="margin-top: 0.8rem;">
+                <li><strong>SDG 1 — No Poverty:</strong> Increasing farmer income by 20-40% through fair pricing and
+                    reduced post-harvest losses.</li>
+                <li><strong>SDG 2 — Zero Hunger:</strong> Early disease detection and yield optimization to improve food
+                    security across Uganda.</li>
+                <li><strong>SDG 13 — Climate Action:</strong> Carbon credit tracking and sustainable farming practice
+                    incentives through agroforestry programs.</li>
+                <li><strong>SDG 17 — Partnerships:</strong> Open-source technology stack for collaboration with
+                    agricultural agencies, NGOs, and government bodies.</li>
+            </ul>
+        </div>
+
+        <div class="about-block">
+            <h2><i class="fa-solid fa-users" style="color: var(--primary);"></i> The Team</h2>
+            <p>AgroAgent Uganda is developed by a passionate team of Ugandan technologists, agricultural scientists, and
+                blockchain engineers — united by the vision of using technology to transform farming in East Africa.</p>
+            <p style="margin-top: 0.8rem;">Built for the <strong style="color: var(--primary);">AI Datafest Competition
+                    2026</strong>, this project represents the intersection of artificial intelligence, decentralized
+                finance, and agricultural development.</p>
+        </div>
+
+        <div class="about-block">
+            <h2><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> Contact Us</h2>
+            <p>Have questions, partnership inquiries, or want to contribute?</p>
+            <p style="margin-top: 0.5rem;">📧 Email: <a href="mailto:hello@agroagent.ug"
+                    style="color: var(--primary); text-decoration: none;">hello@agroagent.ug</a></p>
+            <p>🌐 Website: <a href="/home" style="color: var(--primary); text-decoration: none;">agroagent.ug</a></p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p>&copy; 2026 AgroAgent Uganda. Built for <a href="#">AI Datafest</a>. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('agro_token');
+            const user = JSON.parse(localStorage.getItem('agro_user') || 'null');
+            if (token && user) {
+                // Show dashboard link in main nav
+                document.getElementById('dash-link').style.display = 'block';
+
+                const navActions = document.getElementById('nav-actions');
+                navActions.innerHTML = `
+                    <a href="/dashboard" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                    <a href="/settings" class="btn-outline"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <button class="btn-gradient" onclick="logout()" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                `;
+            }
+        });
+        function logout() {
+            localStorage.removeItem('agro_token');
+            localStorage.removeItem('agro_user');
+            window.location.href = '/home';
+        }
+    </script>
+</body>
+
+</html>
