@@ -266,14 +266,14 @@
 
                 try {
                     const role = document.querySelector('input[name="role"]:checked').value;
-                    const res = await fetch('/api/auth/signup', {
+                    const res = await fetch('/api/auth/register', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ full_name: name, email, password, role })
                     });
                     const data = await res.json();
 
-                    if (data.status !== 'success') {
+                    if (!data.success) {
                         showError(data.error || 'Registration failed.');
                         btn.disabled = false;
                         btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';

@@ -29,6 +29,7 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+package-lock.json
 .npm
 .eslintcache
 
@@ -59,3 +60,36 @@ blockchain/typechain-types/
 # OS
 .DS_Store
 Thumbs.db
+
+# Markdown docs (keep only README.md)
+*.md
+!README.md
+
+# ML Models (large binary files — store via DVC or cloud storage)
+backend/models/*.joblib
+backend/models/*.keras
+# Keep JSON configs like class names
+!backend/models/*.json
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Large media / demo files
+*.webp
+*.mp4
+*.avi
+
+# Git utility / tracking files
+git_status.txt
+tracked_files.txt
+
+# Logs
+*.log
+logs/
+
+# Coverage / test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/

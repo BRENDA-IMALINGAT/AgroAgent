@@ -127,7 +127,7 @@
                     });
                     const data = await res.json();
 
-                    if (data.status !== 'success') {
+                    if (!data.success) {
                         showError(data.error || 'Login failed.');
                         btn.disabled = false;
                         btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';

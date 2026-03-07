@@ -105,6 +105,16 @@ def init_db():
             value INTEGER DEFAULT 0,
             updated_at TEXT DEFAULT (datetime('now'))
         );
+        CREATE TABLE IF NOT EXISTS auto_dealer_rules (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT UNIQUE NOT NULL,
+            crop_type TEXT DEFAULT '',
+            max_price REAL DEFAULT 0,
+            max_quantity REAL DEFAULT 0,
+            auto_accept INTEGER DEFAULT 0,
+            enabled INTEGER DEFAULT 1,
+            updated_at TEXT DEFAULT (datetime('now'))
+        );
     """)
     conn.commit()
     conn.close()
@@ -782,5 +792,64 @@ def remove_buyer_db(farmer_id: str, buyer_id: str) -> dict:
         return {"success": True}
     except Exception as e:
         return {"success": False, "error": str(e)}
+    finally:
+        conn.close()
+
+
+def db_save_auto_rule(email: str, crop_type: str, max_price: float, max_quantity: float, auto_accept: bool, enabled: bool) -> dict:
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            INSERT INTO auto_dealer_rules (email, crop_type, max_price, max_quantity, auto_accept, enabled, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+            ON CONFLICT(email) DO UPDATE SET
+                crop_type=excluded.crop_type,
+                max_price=excluded.max_price,
+                max_quantity=excluded.max_quantity,
+                auto_accept=excluded.auto_accept,
+                enabled=excluded.enabled,
+                updated_at=datetime('now')
+            """,
+            (email, crop_type, max_price, max_quantity, 1 if auto_accept else 0, 1 if enabled else 0)
+        )
+        conn.commit()
+        return {"status": "success"}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+    finally:
+        conn.close()
+
+
+def db_get_auto_rule(email: str) -> dict:
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT crop_type, max_price, max_quantity, auto_accept, enabled FROM auto_dealer_rules WHERE email = ?",
+            (email,)
+        ).fetchone()
+        if row:
+            return {
+                "crop_type": row["crop_type"],
+                "max_price": row["max_price"],
+                "max_quantity": row["max_quantity"],
+                "auto_accept": bool(row["auto_accept"]),
+                "enabled": bool(row["enabled"])
+            }
+        return None
+    finally:
+        conn.close()
+
+
+def db_delete_auto_rule(email: str) -> dict:
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("DELETE FROM auto_dealer_rules WHERE email = ?", (email,))
+        conn.commit()
+        return {"status": "success"}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
     finally:
         conn.close()
