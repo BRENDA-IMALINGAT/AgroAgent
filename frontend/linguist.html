@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/static/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body class="dark-mode" style="display: flex;">
@@ -24,7 +25,6 @@
                 <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
-                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
                 <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
             </ul>
         </nav>
@@ -47,7 +47,7 @@
     <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
         <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
             <h1>Linguist <span class="accent">Regional Hub</span></h1>
-            <span class="pill">Luganda & Swahili Neural Engine</span>
+            <span class="pill">Luganda & Swahili AI</span>
         </header>
 
         <div class="grid-2">
@@ -81,49 +81,21 @@
             </div>
 
             <div class="card glass">
-                <h3>NLP Intent Distribution</h3>
-                <canvas id="intent-chart" style="height: 180px;"></canvas>
+                <h3>How It Works</h3>
+                <div style="margin-top: 1rem; font-size: 0.9rem; line-height: 1.7;">
+                    <div style="margin-bottom: 0.8rem;"><span style="color: var(--primary); font-weight: 600;">1.</span> Type or speak in <strong>Luganda</strong>, <strong>Swahili</strong>, or <strong>English</strong></div>
+                    <div style="margin-bottom: 0.8rem;"><span style="color: var(--primary); font-weight: 600;">2.</span> The AI detects your language and understands your intent</div>
+                    <div style="margin-bottom: 0.8rem;"><span style="color: var(--primary); font-weight: 600;">3.</span> You get farming advice in your native language</div>
+                    <div><span style="color: var(--primary); font-weight: 600;">4.</span> Topics: crop prices, disease diagnosis, farm inputs, weather</div>
+                </div>
             </div>
         </div>
 
-        <div class="card glass" style="margin-top: 2rem;">
-            <h3>Linguistic Confidence Scores</h3>
-            <canvas id="confidence-chart" style="height: 250px;"></canvas>
-        </div>
+
     </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Intent Chart
-            const iCtx = document.getElementById('intent-chart').getContext('2d');
-            new Chart(iCtx, {
-                type: 'pie',
-                data: {
-                    labels: ['Market Info', 'Disease Diagnosis', 'DAO Voting', 'General'],
-                    datasets: [{
-                        data: [45, 30, 15, 10],
-                        backgroundColor: ['#00ffcc', '#3b82f6', '#8b5cf6', '#f59e0b']
-                    }]
-                },
-                options: { plugins: { legend: { display: false } } }
-            });
-
-            // Confidence Chart
-            const cCtx = document.getElementById('confidence-chart').getContext('2d');
-            new Chart(cCtx, {
-                type: 'line',
-                data: {
-                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
-                    datasets: [{
-                        label: 'Luganda NLP Accuracy',
-                        data: [82, 85, 84, 89, 93],
-                        borderColor: '#00ffcc',
-                        tension: 0.3,
-                        fill: false
-                    }]
-                }
-            });
-
             // Process Inquiry
             const sendBtn = document.getElementById('hub-send');
             const input = document.getElementById('hub-text');
@@ -166,6 +138,7 @@
             });
         });
     </script>
+    <script src="/static/linguist-enhanced.js"></script>
 </body>
 
 </html>

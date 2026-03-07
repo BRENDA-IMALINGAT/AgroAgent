@@ -29,11 +29,9 @@
         <nav>
             <ul>
                 <li class="active"><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
-                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
                 <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
-                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
                 <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
             </ul>
         </nav>
@@ -64,12 +62,7 @@
             </button>
         </div>
         <div class="identity">
-            <div class="did-badge">DID: 0xAgro...F42</div>
-            <div class="credit-score">
-                <span class="label">Credit Score</span>
-                <span class="score">742</span>
-            </div>
-            <div style="margin-top: 0.6rem; font-size: 0.75rem; color: var(--text-dim);">
+            <div style="font-size: 0.75rem; color: var(--text-dim);">
                 Signed in as: <strong id="sidebar-user" style="color: var(--primary);"></strong>
             </div>
         </div>
@@ -81,49 +74,58 @@
             <header>
                 <h1>AgroAgent <span class="accent">Uganda</span></h1>
                 <div class="status-bar">
-                    <span class="status-pill online">System: Online</span>
-                    <span class="status-pill blockchain">Mainnet: Active</span>
+                    <button class="wallet-connect-btn" onclick="AgroBlockchain.connectWallet()" style="background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.85rem;"><i class="fa-solid fa-wallet"></i> <span class="wallet-btn-label">Connect Wallet</span></button>
                 </div>
             </header>
 
             <section id="stats-grid">
                 <div class="stat-card glass">
-                    <h3>Total Earnings</h3>
-                    <p class="value">UGX 4,250,000</p>
-                    <span class="trend up">+12.5% this month</span>
+                    <h3>My Crops Listed</h3>
+                    <p class="value" id="dash-farmers">—</p>
+                    <span class="trend up">Active listings on marketplace</span>
                 </div>
                 <div class="stat-card glass">
-                    <h3>Active Negotiators</h3>
-                    <p class="value">3 Agents</p>
-                    <span class="trend">Maize, Matooke, Coffee</span>
+                    <h3>Trades Completed</h3>
+                    <p class="value" id="dash-trades">—</p>
+                    <span class="trend" id="price-trend">Successful sales</span>
                 </div>
                 <div class="stat-card glass">
-                    <h3>Impact Score</h3>
-                    <p class="value">A+</p>
-                    <span class="trend">SDG: Zero Hunger</span>
+                    <h3>Crop Health Scans</h3>
+                    <p class="value" id="dash-scans">—</p>
+                    <span class="trend">Photos analysed by Sentinel AI</span>
                 </div>
                 <div class="stat-card glass">
-                    <h3>Carbon Credits</h3>
-                    <p class="value">12.4 tCO2e</p>
-                    <span class="trend up">+2.1 recently</span>
+                    <h3>Secure Transactions</h3>
+                    <p class="value" id="dash-blockchain">—</p>
+                    <span class="trend up">Verified on blockchain</span>
                 </div>
             </section>
+
+
 
             <!-- Overview Charts Section -->
             <div class="grid-2"
                 style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
                 <div class="card glass" style="padding: 1.5rem;">
-                    <h3>Performance Overview</h3>
-                    <canvas id="overview-chart" style="height: 250px;"></canvas>
+                    <h3>Weekly Activity</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-dim); margin: 0.3rem 0 0.8rem;">Your platform activity over the last 7 days — listings, trades, and scans combined.</p>
+                    <canvas id="overview-chart" style="height: 160px;"></canvas>
                 </div>
-                <div class="card glass" style="padding: 1.5rem;">
-                    <h3>Impact Distribution</h3>
-                    <canvas id="impact-dist-chart" style="height: 250px;"></canvas>
-                </div>
+
             </div>
 
             <script>
                 document.addEventListener('DOMContentLoaded', async () => {
+                    // Fetch real platform stats
+                    try {
+                        const sRes = await fetch('/api/platform-stats');
+                        const s = await sRes.json();
+                        document.getElementById('dash-farmers').textContent = s.total_listings || 0;
+                        document.getElementById('dash-trades').textContent = s.total_trades || 0;
+                        document.getElementById('dash-scans').textContent = s.disease_scans || 0;
+                        document.getElementById('dash-blockchain').textContent = s.blockchain_txns || 0;
+                    } catch(e) { console.warn('Stats unavailable', e); }
+
                     // Fetch Overview Activity
                     const oRes = await fetch('/api/charts/overview/activity');
                     const oData = await oRes.json();
@@ -144,29 +146,11 @@
                         }
                     });
 
-                    // Fetch Impact distribution
-                    const iRes = await fetch('/api/charts/impact/sdg');
-                    const iData = await iRes.json();
 
-                    const iCtx = document.getElementById('impact-dist-chart').getContext('2d');
-                    new Chart(iCtx, {
-                        type: 'doughnut',
-                        data: {
-                            labels: iData.labels,
-                            datasets: [{
-                                data: iData.data,
-                                backgroundColor: ['#00ffcc', '#3b82f6', '#8b5cf6'],
-                                borderWidth: 0
-                            }]
-                        },
-                        options: {
-                            plugins: {
-                                legend: { position: 'bottom', labels: { color: '#fff' } }
-                            }
-                        }
-                    });
                 });
             </script>
+
+
 
         </section>
     </main>
@@ -217,6 +201,7 @@
             }
         }
     </script>
+    <script src="/static/blockchain.js"></script>
 </body>
 
 </html>

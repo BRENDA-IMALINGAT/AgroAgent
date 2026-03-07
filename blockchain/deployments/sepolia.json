@@ -1,0 +1,12 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x4F2FDA8c3ec18c6d1ac3B7a51178247bdAbF362C",
+  "deployedAt": "2026-03-07T13:09:52.293Z",
+  "contracts": {
+    "AgroIdentity": "0x30a2A912635F95D3fBcbA2643691816c0837f0fB",
+    "AgroEscrow": "0xD1C44977214130325F6C08Fb262258EEaF811369",
+    "AgroMarketplace": "0xEA582F20a99FCBe8De29b183b20Ba1B07c9FA68C",
+    "AgriCarbonCredit": "0xd898344A1F0F78dca55fE55156eA1F3Cd5dCcc58"
+  }
+}

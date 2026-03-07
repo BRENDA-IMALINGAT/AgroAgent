@@ -55,6 +55,42 @@
                 </div>
             </div>
 
+            <!-- Blockchain Wallet -->
+            <div class="settings-section">
+                <h2><i class="fa-solid fa-wallet" style="color: #a78bfa;"></i> Blockchain Wallet</h2>
+                <div id="wallet-section">
+                    <div id="wallet-not-connected" style="display: block;">
+                        <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 1rem;">Connect your MetaMask wallet to interact with smart contracts, build on-chain reputation, and earn carbon credits.</p>
+                        <button class="wallet-connect-btn btn-save" onclick="AgroBlockchain.connectWallet()" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">
+                            <i class="fa-solid fa-wallet"></i> Connect MetaMask Wallet
+                        </button>
+                    </div>
+                    <div id="wallet-connected" style="display: none;">
+                        <div style="display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: rgba(139,92,246,0.08); border-radius: 12px; border: 1px solid rgba(139,92,246,0.2); margin-bottom: 1rem;">
+                            <i class="fa-brands fa-ethereum" style="font-size: 1.5rem; color: #a78bfa;"></i>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; font-size: 0.95rem; color: #a78bfa;" id="settings-wallet-addr">0x...</div>
+                                <div style="font-size: 0.75rem; color: var(--text-dim);" id="settings-wallet-network">Network: --</div>
+                            </div>
+                            <span style="background: rgba(16,185,129,0.15); color: #10b981; padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.75rem; font-weight: 600;">Connected</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem;">
+                            <div style="padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 1.3rem; font-weight: 700; color: var(--primary);" id="settings-trust-score">--</div>
+                                <div style="font-size: 0.75rem; color: var(--text-dim);">Trust Score</div>
+                            </div>
+                            <div style="padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 1.3rem; font-weight: 700; color: #10b981;" id="settings-carbon-balance">--</div>
+                                <div style="font-size: 0.75rem; color: var(--text-dim);">Carbon Credits</div>
+                            </div>
+                        </div>
+                        <button class="btn-save" onclick="disconnectWalletSettings()" style="background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.2);">
+                            <i class="fa-solid fa-link-slash"></i> Disconnect Wallet
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <!-- Change Email -->
             <div class="settings-section">
                 <h2><i class="fa-solid fa-envelope"></i> Change Email</h2>
@@ -365,6 +401,32 @@
                 box.classList.add('show');
             }
         });
+    </script>
+    <script src="/static/blockchain.js"></script>
+    <script>
+        function updateWalletUI() {
+            const connected = typeof AgroBlockchain !== 'undefined' && AgroBlockchain.isConnected();
+            document.getElementById('wallet-not-connected').style.display = connected ? 'none' : 'block';
+            document.getElementById('wallet-connected').style.display = connected ? 'block' : 'none';
+            if (connected) {
+                const addr = AgroBlockchain.walletAddress;
+                document.getElementById('settings-wallet-addr').textContent = addr.slice(0, 6) + '...' + addr.slice(-4);
+                const chainId = AgroBlockchain.chainId;
+                document.getElementById('settings-wallet-network').textContent = 'Network: ' + (chainId === 11155111 ? 'Sepolia' : chainId === 31337 ? 'Hardhat Local' : 'Chain ' + chainId);
+                fetch('/trust/credit-score/farmer_001').then(r => r.json()).then(d => {
+                    if (d.credit_score) document.getElementById('settings-trust-score').textContent = Math.round(d.credit_score);
+                }).catch(() => {});
+                fetch('/carbon/balance/farmer_001').then(r => r.json()).then(d => {
+                    document.getElementById('settings-carbon-balance').textContent = (d.balance || 0) + ' tCO2';
+                }).catch(() => {});
+            }
+        }
+        function disconnectWalletSettings() {
+            localStorage.removeItem('agro_wallet_connected');
+            location.reload();
+        }
+        setTimeout(updateWalletUI, 1500);
+        window.addEventListener('wallet-connected', updateWalletUI);
     </script>
 </body>
 

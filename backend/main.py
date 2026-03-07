@@ -93,7 +93,8 @@ app.add_middleware(
 from auth import (
     register_user, login_user, get_user_by_token,
     update_email, update_password, toggle_notifications,
-    request_password_reset, reset_password
+    request_password_reset, reset_password,
+    add_buyer_db, get_buyers_db, update_buyer_db, remove_buyer_db
 )
 
 class RegisterRequest(BaseModel):
@@ -208,6 +209,39 @@ class NegotiationRequest(BaseModel):
     crop_type: str
     quantity: float
     target_price: float
+    farmer_profile: dict = None
+    farmer_id: str = "farmer_001"
+    farmer_contact: dict = None
+
+class ContactBuyersRequest(BaseModel):
+    farmer_id: str
+    crop_details: dict
+    farmer_contact: dict
+
+class AddBuyerContactRequest(BaseModel):
+    farmer_id: str
+    buyer_info: dict
+
+class UpdateBuyerRequest(BaseModel):
+    farmer_id: str
+    buyer_id: str
+    updates: dict
+
+class RemoveBuyerRequest(BaseModel):
+    farmer_id: str
+    buyer_id: str
+
+class MonitoringSetupRequest(BaseModel):
+    farmer_id: str
+    crops_to_monitor: dict  # {"coffee": {"threshold": 9000}, "maize": {"threshold": 1300}}
+    price_thresholds: dict
+
+class AutonomousDealRequest(BaseModel):
+    farmer_id: str
+    crop: str
+    quantity: float
+    min_acceptable_price: float
+    auto_accept: bool = False
 
 @app.get("/api/health")
 async def root():
@@ -262,10 +296,111 @@ async def detect_disease(file: UploadFile = File(...)):
 
 @app.post("/broker/negotiate")
 async def start_negotiation(req: NegotiationRequest):
-    result = await broker.negotiate_deal(req.crop_type, req.quantity, req.target_price)
+    # Run AI negotiation analysis
+    result = await broker.negotiate_deal(req.crop_type, req.quantity, req.target_price, req.farmer_profile)
+
+    # Also send real emails to buyers — build crop_details & farmer_contact from request
+    farmer_id = req.farmer_id or "farmer_001"
+    crop_details = {
+        "crop_type": req.crop_type,
+        "quantity": req.quantity,
+        "target_price": req.target_price,
+        "farmer_profile": req.farmer_profile or {}
+    }
+    farmer_contact = req.farmer_contact or {"name": "Farmer", "phone": "+256 700 000 000", "location": "Uganda"}
+
+    # Load custom buyers from DB and feed them into the agent
+    db_buyers = get_buyers_db(farmer_id)
+    for b in db_buyers:
+        broker.add_farmer_buyer_contact(farmer_id, b)
+
+    # Fire real emails in background (do NOT await failure)
+    try:
+        await broker.contact_buyers_via_email(farmer_id, crop_details, farmer_contact)
+    except Exception as e:
+        print(f"⚠️ Email send warning: {e}")
+
     return {
         "status": "completed",
         "negotiation_results": result
+    }
+
+
+@app.post("/broker/contact-buyers")
+async def contact_buyers(req: ContactBuyersRequest):
+    """AI contacts all relevant buyers via real email."""
+    farmer_id = req.farmer_id
+
+    # Load DB buyers into broker memory
+    db_buyers = get_buyers_db(farmer_id)
+    for b in db_buyers:
+        broker.add_farmer_buyer_contact(farmer_id, b)
+
+    result = await broker.contact_buyers_via_email(
+        farmer_id, req.crop_details, req.farmer_contact
+    )
+    return result
+
+
+@app.post("/broker/add-buyer-contact")
+async def add_buyer_contact(req: AddBuyerContactRequest):
+    """Add a custom buyer contact (persisted to SQLite)."""
+    # Validate required fields
+    required = ['name', 'contact_person', 'email', 'phone', 'preferred_crops']
+    for field in required:
+        if field not in req.buyer_info or not req.buyer_info[field]:
+            return JSONResponse(status_code=400, content={"success": False, "message": f"Missing required field: {field}"})
+
+    # Save to DB
+    db_result = add_buyer_db(req.farmer_id, req.buyer_info)
+    if not db_result["success"]:
+        return JSONResponse(status_code=500, content={"success": False, "message": db_result.get("error", "DB error")})
+
+    # Also load into broker in-memory store for immediate use
+    broker.add_farmer_buyer_contact(req.farmer_id, req.buyer_info)
+    return {"success": True, "buyer_id": db_result["buyer_id"], "message": f"Buyer '{req.buyer_info['name']}' added successfully."}
+
+
+@app.get("/broker/my-buyers")
+async def get_my_buyers(farmer_id: str = "farmer_001"):
+    """Return all custom buyer contacts for a farmer."""
+    buyers = get_buyers_db(farmer_id)
+    return {"success": True, "buyers": buyers, "total": len(buyers)}
+
+
+@app.put("/broker/update-buyer")
+async def update_buyer(req: UpdateBuyerRequest):
+    """Update an existing buyer contact."""
+    result = update_buyer_db(req.farmer_id, req.buyer_id, req.updates)
+    if not result["success"]:
+        return JSONResponse(status_code=404, content=result)
+    return {"success": True, "message": "Buyer updated successfully."}
+
+
+@app.delete("/broker/remove-buyer")
+async def remove_buyer(farmer_id: str, buyer_id: str):
+    """Soft-delete a buyer contact."""
+    result = remove_buyer_db(farmer_id, buyer_id)
+    if not result["success"]:
+        return JSONResponse(status_code=404, content=result)
+    return {"success": True, "message": "Buyer removed successfully."}
+
+@app.post("/broker/setup-monitoring")
+async def setup_autonomous_monitoring(req: MonitoringSetupRequest):
+    result = await broker.setup_autonomous_monitoring(req.farmer_id, req.crops_to_monitor, req.price_thresholds)
+    return {
+        "status": "monitoring_configured",
+        "config": result
+    }
+
+@app.post("/broker/autonomous-deal")
+async def execute_autonomous_deal(req: AutonomousDealRequest):
+    result = await broker.autonomous_deal_execution(
+        req.farmer_id, req.crop, req.quantity, req.min_acceptable_price, req.auto_accept
+    )
+    return {
+        "status": "autonomous_execution_completed",
+        "results": result
     }
 
 @app.get("/trust/credit-score/{farmer_id}")
@@ -391,4 +526,4 @@ async def get_overview_activity():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8080)

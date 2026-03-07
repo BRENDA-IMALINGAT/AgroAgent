@@ -19,11 +19,9 @@
         <nav>
             <ul>
                 <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
-                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
                 <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li class="active"><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
-                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
                 <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
             </ul>
         </nav>
@@ -43,42 +41,243 @@
         </div>
     </aside>
 
-    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
+    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%; min-height: 100vh; overflow-y: visible;">
         <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-            <h1>Market <span class="accent">Broker Intelligence</span></h1>
-            <span class="pill">FEWS NET & FAOSTAT Integrated</span>
+            <div>
+                <h1>Market <span class="accent">Broker Intelligence</span></h1>
+                <div style="margin-top: 0.5rem;">
+                    <span style="font-size: 0.8rem; color: var(--text-dim);">Real-time market data from Alpha Vantage</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="btn-sm" onclick="refreshMarketData()" style="background: var(--gradient); color: #020617;">Refresh Prices</button>
+                <button class="wallet-connect-btn btn-sm" onclick="AgroBlockchain.connectWallet()" style="background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.4rem 0.8rem; cursor: pointer;"><i class="fa-solid fa-wallet"></i> <span class="wallet-btn-label">Connect Wallet</span></button>
+            </div>
         </header>
 
         <div class="grid-2">
             <div class="card glass">
-                <h3>Live Market Prices (UGX/kg)</h3>
+                <h3>Market Prices (UGX/kg)</h3>
                 <div id="price-board" style="margin-top: 1rem;">
-                    <div
-                        style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-                        <span>Robusta Coffee</span>
-                        <span class="accent">8,500 <i class="fa-solid fa-arrow-up"></i></span>
+                    <div style="display:flex; justify-content:space-between; align-items: center; padding:0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <span style="font-weight: 500;">Robusta Coffee</span>
+                            <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem;">USD/kg: $36,391</div>
+                        </div>
+                        <span class="accent">8,500 <i class="fa-solid fa-arrow-up" style="color: #10b981;"></i></span>
                     </div>
-                    <div
-                        style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-                        <span>Maize Grain</span>
-                        <span class="accent">1,200 <i class="fa-solid fa-arrow-down"></i></span>
+                    <div style="display:flex; justify-content:space-between; align-items: center; padding:0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <div>
+                            <span style="font-weight: 500;">Maize Grain</span>
+                            <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem;">Market Confidence: 87%</div>
+                        </div>
+                        <span class="accent">1,200 <i class="fa-solid fa-arrow-down" style="color: #ef4444;"></i></span>
                     </div>
-                    <div style="display:flex; justify-content:space-between; padding:0.5rem 0;">
-                        <span>Matooke (Bunch)</span>
-                        <span class="accent">28,500 <i class="fa-solid fa-minus"></i></span>
+                    <div style="display:flex; justify-content:space-between; align-items: center; padding:0.75rem 0;">
+                        <div>
+                            <span style="font-weight: 500;">Matooke (Bunch)</span>
+                            <div style="font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem;">Seasonal Average</div>
+                        </div>
+                        <span class="accent">28,500 <i class="fa-solid fa-minus" style="color: #fbbf24;"></i></span>
                     </div>
                 </div>
             </div>
 
             <div class="card glass">
                 <h3>Market Demand Density</h3>
-                <canvas id="demand-chart" style="height: 150px;"></canvas>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin: 0.3rem 0 0.5rem;">Which crops buyers are searching for most right now.</p>
+                <canvas id="demand-chart" style="height: 120px;"></canvas>
+            </div>
+        </div>
+
+        <div class="card glass" style="margin-top: 2rem;">
+            <h3>🌾 Sell My Crops - Autonomous Negotiation</h3>
+            <div style="background: linear-gradient(135deg, rgba(0, 255, 204, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%); padding: 1.5rem; border-radius: 15px; margin-top: 1rem;">
+                
+                <!-- Farmer Input Section -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Crop Type</label>
+                        <select id="crop-type" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                            <option value="coffee">☕ Robusta Coffee</option>
+                            <option value="maize">🌽 Maize Grain</option>
+                            <option value="beans">🌱 Beans</option>
+                            <option value="rice">🌾 Rice</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Quantity (kg)</label>
+                        <input type="number" id="crop-quantity" value="20" min="1" max="10000" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">My Target Price (UGX/kg)</label>
+                        <input type="number" id="target-price" value="8500" min="100" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <button id="start-negotiation" onclick="startAutonomousNegotiation()" style="flex: 1; padding: 1rem; background: linear-gradient(135deg, #00ffcc 0%, #3b82f6 100%); color: #020617; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
+                        🤖 Start AI Negotiation
+                    </button>
+                    <button id="setup-monitoring" onclick="setupPriceMonitoring()" style="flex: 1; padding: 1rem; background: linear-gradient(135deg, rgba(251, 191, 36, 0.8) 0%, rgba(245, 158, 11, 0.8) 100%); color: #020617; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
+                        📊 Monitor Prices
+                    </button>
+                    <button id="add-buyer-btn" onclick="showAddBuyerForm()" style="padding: 1rem; background: linear-gradient(135deg, rgba(139, 69, 19, 0.8) 0%, rgba(160, 82, 45, 0.8) 100%); color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
+                        ➕ Add My Buyer
+                    </button>
+                </div>
+
+                <!-- Add Custom Buyer Form -->
+                <div id="add-buyer-form" style="display: none; background: rgba(255,255,255,0.08); padding: 2rem; border-radius: 15px; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="margin-top: 0; color: #00ffcc;">➕ Add Your Own Buyer Contact</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Buyer Name</label>
+                            <input type="text" id="buyer-name" placeholder="e.g. Mubende Coffee Coop" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Contact Person</label>
+                            <input type="text" id="buyer-contact-person" placeholder="e.g. Grace Nalongo" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email Address</label>
+                            <input type="email" id="buyer-email" placeholder="procurement@buyer.com" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Phone Number</label>
+                            <input type="tel" id="buyer-phone" placeholder="+256703456789" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Preferred Crops</label>
+                            <select id="buyer-crops" multiple style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white; height: 80px;">
+                                <option value="coffee">☕ Coffee</option>
+                                <option value="maize">🌽 Maize</option>
+                                <option value="beans">🌱 Beans</option>
+                                <option value="rice">🌾 Rice</option>
+                                <option value="matooke">🍌 Matooke</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Payment Terms</label>
+                            <select id="buyer-payment-terms" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                                <option value="3_days">3 Days (Express)</option>
+                                <option value="5_days">5 Days (Fast)</option>
+                                <option value="7_days">7 Days (Standard)</option>
+                                <option value="14_days">14 Days</option>
+                                <option value="21_days">21 Days</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Minimum Quantity (kg)</label>
+                            <input type="number" id="buyer-min-qty" value="10" min="1" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Quality Bonus</label>
+                            <select id="buyer-quality-bonus" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white;">
+                                <option value="true">✅ Yes - Pays extra for quality</option>
+                                <option value="false">⚪ No - Standard pricing</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Additional Notes</label>
+                        <textarea id="buyer-notes" placeholder="e.g. Long-term partner, prefers organic crops, fast payment..." style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white; resize: vertical; height: 60px;"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button onclick="addBuyerContact()" style="flex: 1; padding: 0.75rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                            ✅ Add Buyer Contact
+                        </button>
+                        <button onclick="hideAddBuyerForm()" style="padding: 0.75rem; background: rgba(239, 68, 68, 0.8); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                            ❌ Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- My Buyer Contacts -->
+                <div id="my-buyers-section" style="margin-bottom: 2rem;">
+                    <h4 style="color: #00ffcc;">👥 My Buyer Contacts</h4>
+                    <div id="my-buyers-list" style="display: grid; gap: 1rem; margin-top: 1rem;">
+                        <!-- Buyers will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="negotiation-results" style="display: none;">
+                    <h4>🎯 Negotiation Results</h4>
+                    <div id="results-content" style="margin-top: 1rem;">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Real Buyers Network -->
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <h4>🏢 Connected Buyers Network</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 10px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="color: #10b981;">●</span>
+                                <strong>Uganda Commodity Exchange</strong>
+                            </div>
+                            <small style="color: var(--text-dim);">Direct farm-to-market platform • Payment: 7 days • Quality bonus available</small>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 10px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="color: #10b981;">●</span>
+                                <strong>East African Grains Council</strong>
+                            </div>
+                            <small style="color: var(--text-dim);">Regional export hub • Payment: 14 days • Volume bonuses for 50kg+</small>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 10px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="color: #fbbf24;">●</span>
+                                <strong>Nakasero Fresh Produce Market</strong>
+                            </div>
+                            <small style="color: var(--text-dim);">Local market access • Payment: 3 days • Fresh produce specialist</small>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 10px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="color: #10b981;">●</span>
+                                <strong>Kampala City Traders Association</strong>
+                            </div>
+                            <small style="color: var(--text-dim);">Urban distribution network • Payment: 10 days • Reliable partnerships</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <h4>🔄 How Autonomous Negotiation Works</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🤖</div>
+                            <strong>AI Analyzes</strong>
+                            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem;">Real-time market prices, seasonal trends, buyer profiles</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                            <strong>Multi-Buyer Bids</strong>
+                            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem;">Simultaneously negotiates with 5+ verified buyers</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                            <strong>Best Deal Found</strong>
+                            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem;">Recommends optimal price, payment terms, delivery</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔐</div>
+                            <strong>Secure Contract</strong>
+                            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem;">Blockchain escrow protects your payment</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div class="card glass" style="margin-top: 2rem;">
             <h3>Price Forecast vs. Seasonal Norms</h3>
-            <canvas id="broker-chart" style="height: 300px;"></canvas>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin: 0.3rem 0 0.5rem;">AI-predicted price changes compared to the 5-year seasonal average for each crop.</p>
+            <canvas id="broker-chart" style="height: 180px;"></canvas>
         </div>
     </main>
 
@@ -117,6 +316,8 @@
             });
         });
     </script>
+    <script src="/static/blockchain.js"></script>
+    <script src="/static/broker-enhanced.js"></script>
 </body>
 
 </html>

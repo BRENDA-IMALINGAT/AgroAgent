@@ -34,6 +34,7 @@ def init_db():
             email TEXT UNIQUE NOT NULL,
             password_hash TEXT NOT NULL,
             salt TEXT NOT NULL,
+            role TEXT DEFAULT 'farmer',
             email_notifications INTEGER DEFAULT 1,
             created_at TEXT DEFAULT (datetime('now')),
             updated_at TEXT DEFAULT (datetime('now'))
@@ -44,6 +45,65 @@ def init_db():
             token TEXT NOT NULL,
             expires_at TEXT NOT NULL,
             used INTEGER DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS buyer_contacts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            farmer_id TEXT NOT NULL,
+            buyer_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            contact_person TEXT NOT NULL,
+            email TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            preferred_crops TEXT NOT NULL,
+            payment_terms TEXT DEFAULT '7_days',
+            minimum_quantity INTEGER DEFAULT 10,
+            quality_bonus INTEGER DEFAULT 0,
+            notes TEXT,
+            priority TEXT DEFAULT 'high',
+            active INTEGER DEFAULT 1,
+            added_date TEXT DEFAULT (datetime('now')),
+            UNIQUE(farmer_id, buyer_id)
+        );
+        CREATE TABLE IF NOT EXISTS marketplace_listings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            farmer_id TEXT NOT NULL,
+            crop_type TEXT NOT NULL,
+            quantity REAL NOT NULL,
+            unit TEXT DEFAULT 'kg',
+            price_per_unit REAL NOT NULL,
+            location TEXT DEFAULT '',
+            description TEXT DEFAULT '',
+            state TEXT DEFAULT 'LISTED',
+            blockchain_tx TEXT DEFAULT '',
+            created_at TEXT DEFAULT (datetime('now'))
+        );
+        CREATE TABLE IF NOT EXISTS marketplace_trades (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            listing_id INTEGER NOT NULL,
+            buyer_id TEXT NOT NULL,
+            farmer_id TEXT NOT NULL,
+            crop_type TEXT NOT NULL,
+            quantity REAL NOT NULL,
+            total_price REAL NOT NULL,
+            state TEXT DEFAULT 'PENDING',
+            blockchain_tx TEXT DEFAULT '',
+            created_at TEXT DEFAULT (datetime('now')),
+            FOREIGN KEY(listing_id) REFERENCES marketplace_listings(id)
+        );
+        CREATE TABLE IF NOT EXISTS notifications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_email TEXT NOT NULL,
+            type TEXT DEFAULT 'info',
+            title TEXT NOT NULL,
+            message TEXT NOT NULL,
+            data TEXT DEFAULT '{}',
+            read INTEGER DEFAULT 0,
+            created_at TEXT DEFAULT (datetime('now'))
+        );
+        CREATE TABLE IF NOT EXISTS platform_stats (
+            key TEXT PRIMARY KEY,
+            value INTEGER DEFAULT 0,
+            updated_at TEXT DEFAULT (datetime('now'))
         );
     """)
     conn.commit()
@@ -91,11 +151,20 @@ def verify_token(token: str) -> dict:
         return None
 
 
-def register_user(full_name: str, email: str, password: str) -> dict:
+def register_user(full_name: str, email: str, password: str, role: str = "farmer") -> dict:
     """Register a new user. Returns result dict."""
+    if role not in ("farmer", "buyer"):
+        return {"success": False, "error": "Invalid role. Must be 'farmer' or 'buyer'."}
     conn = get_db()
     cursor = conn.cursor()
     try:
+        # Ensure role column exists (migration for existing DBs)
+        try:
+            cursor.execute("ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'farmer'")
+            conn.commit()
+        except Exception:
+            pass  # Column already exists
+
         # Check if user exists
         cursor.execute("SELECT id FROM users WHERE email = ?", (email,))
         if cursor.fetchone():
@@ -103,8 +172,8 @@ def register_user(full_name: str, email: str, password: str) -> dict:
 
         pw_hash, salt = hash_password(password)
         cursor.execute(
-            "INSERT INTO users (full_name, email, password_hash, salt) VALUES (?, ?, ?, ?)",
-            (full_name, email, pw_hash, salt)
+            "INSERT INTO users (full_name, email, password_hash, salt, role) VALUES (?, ?, ?, ?, ?)",
+            (full_name, email, pw_hash, salt, role)
         )
         conn.commit()
         user_id = cursor.lastrowid
@@ -131,7 +200,7 @@ def register_user(full_name: str, email: str, password: str) -> dict:
         return {
             "success": True,
             "token": token,
-            "user": {"id": user_id, "full_name": full_name, "email": email}
+            "user": {"id": user_id, "full_name": full_name, "email": email, "role": role}
         }
     except Exception as e:
         return {"success": False, "error": str(e)}
@@ -178,6 +247,7 @@ def login_user(email: str, password: str) -> dict:
                 "id": user["id"],
                 "full_name": user["full_name"],
                 "email": user["email"],
+                "role": user["role"] if "role" in user.keys() else "farmer",
                 "email_notifications": bool(user["email_notifications"])
             }
         }
@@ -203,6 +273,7 @@ def get_user_by_token(token: str) -> dict:
             "id": user["id"],
             "full_name": user["full_name"],
             "email": user["email"],
+            "role": user["role"] if "role" in user.keys() else "farmer",
             "email_notifications": bool(user["email_notifications"]),
             "created_at": user["created_at"]
         }
@@ -371,3 +442,345 @@ def reset_password(reset_token: str, new_password: str) -> dict:
 
 # Initialize database on import
 init_db()
+
+
+# ==================== BUYER CONTACT DB HELPERS ====================
+
+def add_buyer_db(farmer_id: str, buyer_info: dict) -> dict:
+    """Persist a buyer contact to the database."""
+    import json as _json
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        buyer_id = buyer_info['name'].lower().replace(' ', '_').replace('.', '_')
+        preferred_crops = _json.dumps(buyer_info.get('preferred_crops', []))
+        cursor.execute("""
+            INSERT OR REPLACE INTO buyer_contacts
+            (farmer_id, buyer_id, name, contact_person, email, phone,
+             preferred_crops, payment_terms, minimum_quantity,
+             quality_bonus, notes, priority, active)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+        """, (
+            farmer_id,
+            buyer_id,
+            buyer_info['name'],
+            buyer_info['contact_person'],
+            buyer_info['email'],
+            buyer_info['phone'],
+            preferred_crops,
+            buyer_info.get('payment_terms', '7_days'),
+            int(buyer_info.get('minimum_quantity', 10)),
+            1 if buyer_info.get('quality_bonus') else 0,
+            buyer_info.get('notes', ''),
+            buyer_info.get('priority', 'high'),
+        ))
+        conn.commit()
+        return {"success": True, "buyer_id": buyer_id}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+    finally:
+        conn.close()
+
+
+def get_buyers_db(farmer_id: str) -> list:
+    """Return all active buyer contacts for a farmer."""
+    import json as _json
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT * FROM buyer_contacts WHERE farmer_id = ? AND active = 1",
+            (farmer_id,)
+        )
+        rows = cursor.fetchall()
+        buyers = []
+        for row in rows:
+            b = dict(row)
+            b['preferred_crops'] = _json.loads(b['preferred_crops'])
+            b['quality_bonus'] = bool(b['quality_bonus'])
+            buyers.append(b)
+        return buyers
+    finally:
+        conn.close()
+
+
+def get_all_buyer_emails(crop_type: str = "") -> list:
+    """Return all unique active buyer emails from buyer_contacts and registered buyer users."""
+    import json as _json
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        seen = set()
+        results = []
+        # 1. Buyer contacts (with optional crop filter)
+        cursor.execute("SELECT DISTINCT email, preferred_crops FROM buyer_contacts WHERE active = 1")
+        for row in cursor.fetchall():
+            email = row["email"]
+            if email in seen:
+                continue
+            if crop_type:
+                prefs = _json.loads(row["preferred_crops"])
+                if not any(crop_type.lower() in p.lower() for p in prefs):
+                    continue
+            seen.add(email)
+            results.append(email)
+        # 2. Registered users with role='buyer'
+        cursor.execute("SELECT email FROM users WHERE role = 'buyer'")
+        for row in cursor.fetchall():
+            email = row["email"]
+            if email not in seen:
+                seen.add(email)
+                results.append(email)
+        return results
+    finally:
+        conn.close()
+
+
+# ==================== MARKETPLACE DB ====================
+
+def db_create_listing(farmer_id, crop_type, quantity, unit, price_per_unit, location="", description="", blockchain_tx=""):
+    conn = get_db()
+    try:
+        cur = conn.execute(
+            "INSERT INTO marketplace_listings (farmer_id, crop_type, quantity, unit, price_per_unit, location, description, blockchain_tx) VALUES (?,?,?,?,?,?,?,?)",
+            (farmer_id, crop_type, quantity, unit, price_per_unit, location, description, blockchain_tx)
+        )
+        conn.commit()
+        return cur.lastrowid
+    finally:
+        conn.close()
+
+
+def db_get_listings(crop_type="", farmer_id="", state="LISTED"):
+    conn = get_db()
+    try:
+        q = "SELECT * FROM marketplace_listings WHERE state = ?"
+        params = [state]
+        if crop_type:
+            q += " AND LOWER(crop_type) = LOWER(?)"
+            params.append(crop_type)
+        if farmer_id:
+            q += " AND farmer_id = ?"
+            params.append(farmer_id)
+        q += " ORDER BY created_at DESC"
+        rows = conn.execute(q, params).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+
+def db_update_listing_state(listing_id, new_state):
+    conn = get_db()
+    try:
+        conn.execute("UPDATE marketplace_listings SET state = ? WHERE id = ?", (new_state, listing_id))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def db_create_trade(listing_id, buyer_id, farmer_id, crop_type, quantity, total_price, blockchain_tx=""):
+    conn = get_db()
+    try:
+        cur = conn.execute(
+            "INSERT INTO marketplace_trades (listing_id, buyer_id, farmer_id, crop_type, quantity, total_price, blockchain_tx) VALUES (?,?,?,?,?,?,?)",
+            (listing_id, buyer_id, farmer_id, crop_type, quantity, total_price, blockchain_tx)
+        )
+        conn.commit()
+        return cur.lastrowid
+    finally:
+        conn.close()
+
+
+def db_get_trades(farmer_id="", buyer_id=""):
+    conn = get_db()
+    try:
+        q = "SELECT * FROM marketplace_trades"
+        params = []
+        conditions = []
+        if farmer_id:
+            conditions.append("farmer_id = ?")
+            params.append(farmer_id)
+        if buyer_id:
+            conditions.append("buyer_id = ?")
+            params.append(buyer_id)
+        if conditions:
+            q += " WHERE " + " AND ".join(conditions)
+        q += " ORDER BY created_at DESC"
+        rows = conn.execute(q, params).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+
+def db_update_trade_state(trade_id, new_state):
+    conn = get_db()
+    try:
+        conn.execute("UPDATE marketplace_trades SET state = ? WHERE id = ?", (new_state, trade_id))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+# ==================== NOTIFICATIONS DB ====================
+
+def db_create_notification(user_email, title, message, notif_type="info", data="{}"):
+    conn = get_db()
+    try:
+        cur = conn.execute(
+            "INSERT INTO notifications (user_email, type, title, message, data) VALUES (?,?,?,?,?)",
+            (user_email, notif_type, title, message, data)
+        )
+        conn.commit()
+        return cur.lastrowid
+    finally:
+        conn.close()
+
+
+def db_get_notifications(user_email, unread_only=False, limit=50):
+    conn = get_db()
+    try:
+        q = "SELECT * FROM notifications WHERE user_email = ?"
+        params = [user_email]
+        if unread_only:
+            q += " AND read = 0"
+        q += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        rows = conn.execute(q, params).fetchall()
+        notifs = [dict(r) for r in rows]
+        for n in notifs:
+            n['read'] = bool(n['read'])
+            try:
+                n['data'] = json.loads(n['data'])
+            except Exception:
+                n['data'] = {}
+        unread = conn.execute("SELECT COUNT(*) as c FROM notifications WHERE user_email = ? AND read = 0", (user_email,)).fetchone()['c']
+        return notifs, unread
+    finally:
+        conn.close()
+
+
+def db_mark_notifications_read(user_email, notification_ids=None):
+    conn = get_db()
+    try:
+        if notification_ids:
+            placeholders = ','.join('?' * len(notification_ids))
+            conn.execute(f"UPDATE notifications SET read = 1 WHERE user_email = ? AND id IN ({placeholders})", [user_email] + list(notification_ids))
+        else:
+            conn.execute("UPDATE notifications SET read = 1 WHERE user_email = ?", (user_email,))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def db_clear_read_notifications(user_email):
+    conn = get_db()
+    try:
+        conn.execute("DELETE FROM notifications WHERE user_email = ? AND read = 1", (user_email,))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+# ==================== PLATFORM STATS DB ====================
+
+def db_increment_stat(key, amount=1):
+    conn = get_db()
+    try:
+        conn.execute(
+            "INSERT INTO platform_stats (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = value + ?, updated_at = datetime('now')",
+            (key, amount, amount)
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def db_get_stat(key, default=0):
+    conn = get_db()
+    try:
+        row = conn.execute("SELECT value FROM platform_stats WHERE key = ?", (key,)).fetchone()
+        return row['value'] if row else default
+    finally:
+        conn.close()
+
+
+def db_get_all_stats():
+    conn = get_db()
+    try:
+        rows = conn.execute("SELECT key, value FROM platform_stats").fetchall()
+        return {r['key']: r['value'] for r in rows}
+    finally:
+        conn.close()
+
+
+def db_count_users(role=None):
+    conn = get_db()
+    try:
+        if role:
+            row = conn.execute("SELECT COUNT(*) as c FROM users WHERE role = ?", (role,)).fetchone()
+        else:
+            row = conn.execute("SELECT COUNT(*) as c FROM users").fetchone()
+        return row['c']
+    finally:
+        conn.close()
+
+
+def update_buyer_db(farmer_id: str, buyer_id: str, updates: dict) -> dict:
+    """Update an existing buyer contact."""
+    import json as _json
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        # Build SET clause dynamically for provided fields
+        allowed = {
+            'name', 'contact_person', 'email', 'phone',
+            'preferred_crops', 'payment_terms', 'minimum_quantity',
+            'quality_bonus', 'notes', 'priority'
+        }
+        set_parts = []
+        values = []
+        for key, val in updates.items():
+            if key not in allowed:
+                continue
+            if key == 'preferred_crops':
+                val = _json.dumps(val)
+            if key == 'quality_bonus':
+                val = 1 if val else 0
+            set_parts.append(f"{key} = ?")
+            values.append(val)
+
+        if not set_parts:
+            return {"success": False, "error": "No valid fields to update"}
+
+        values.extend([farmer_id, buyer_id])
+        cursor.execute(
+            f"UPDATE buyer_contacts SET {', '.join(set_parts)} WHERE farmer_id = ? AND buyer_id = ?",
+            values
+        )
+        conn.commit()
+        if cursor.rowcount == 0:
+            return {"success": False, "error": "Buyer not found"}
+        return {"success": True}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+    finally:
+        conn.close()
+
+
+def remove_buyer_db(farmer_id: str, buyer_id: str) -> dict:
+    """Soft-delete a buyer contact (mark inactive)."""
+    conn = get_db()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "UPDATE buyer_contacts SET active = 0 WHERE farmer_id = ? AND buyer_id = ?",
+            (farmer_id, buyer_id)
+        )
+        conn.commit()
+        if cursor.rowcount == 0:
+            return {"success": False, "error": "Buyer not found"}
+        return {"success": True}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+    finally:
+        conn.close()

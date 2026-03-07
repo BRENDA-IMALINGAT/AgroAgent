@@ -127,7 +127,7 @@
                     });
                     const data = await res.json();
 
-                    if (!data.success) {
+                    if (data.status !== 'success') {
                         showError(data.error || 'Login failed.');
                         btn.disabled = false;
                         btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
@@ -140,7 +140,8 @@
 
                     btn.innerHTML = '<i class="fa-solid fa-check"></i> Success!';
                     setTimeout(() => {
-                        window.location.href = '/dashboard';
+                        const role = data.user && data.user.role;
+                        window.location.href = role === 'buyer' ? '/buyer-dashboard' : '/dashboard';
                     }, 500);
 
                 } catch (err) {

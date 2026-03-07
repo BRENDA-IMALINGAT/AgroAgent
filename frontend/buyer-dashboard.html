@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard | AgroAgent Uganda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-mode" style="display: flex;">
+    <aside class="sidebar" style="width: 260px; height: 100vh; position: fixed;">
+        <div class="logo">
+            <span class="logo-icon">🛒</span>
+            <h2>AgroBuyer</h2>
+        </div>
+        <nav>
+            <ul>
+                <li class="active" data-tab="overview"><a href="#" onclick="showTab('overview')"><i class="fa-solid fa-gauge-high"></i> Overview</a></li>
+                <li data-tab="marketplace"><a href="#" onclick="showTab('marketplace')"><i class="fa-solid fa-store"></i> Marketplace</a></li>
+                <li data-tab="my-trades"><a href="#" onclick="showTab('my-trades')"><i class="fa-solid fa-handshake"></i> My Trades</a></li>
+                <li data-tab="quality"><a href="#" onclick="showTab('quality')"><i class="fa-solid fa-clipboard-check"></i> Quality Review</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.5rem;">
+            <a href="/settings"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-gear" style="width: 20px;"></i> Settings
+            </a>
+            <a href="/home"
+                style="color: var(--text-dim); text-decoration: none; font-size: 0.85rem; padding: 0.6rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 0.8rem; transition: all 0.2s;">
+                <i class="fa-solid fa-arrow-left" style="width: 20px;"></i> Back to Home
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%; min-height: 100vh;">
+
+        <!-- ==================== OVERVIEW TAB ==================== -->
+        <section id="tab-overview">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <h1>Buyer <span class="accent">Dashboard</span></h1>
+                    <p style="color: var(--text-dim); margin-top: 0.3rem;">Welcome back, <strong id="buyer-name">Buyer</strong></p>
+                </div>
+                <div style="display: flex; gap: 0.8rem; align-items: center;">
+                    <button class="wallet-connect-btn" onclick="AgroBlockchain.connectWallet()"
+                        style="background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.85rem;">
+                        <i class="fa-solid fa-wallet"></i> <span class="wallet-btn-label">Connect Wallet</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2rem;">
+                <div class="glass" style="padding: 1.5rem; border-radius: 16px;">
+                    <div style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.5rem;"><i class="fa-solid fa-store" style="color: #3b82f6;"></i> Available Listings</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #3b82f6;" id="stat-listings">--</div>
+                </div>
+                <div class="glass" style="padding: 1.5rem; border-radius: 16px;">
+                    <div style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.5rem;"><i class="fa-solid fa-spinner" style="color: #f59e0b;"></i> Active Trades</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #f59e0b;" id="stat-active">--</div>
+                </div>
+                <div class="glass" style="padding: 1.5rem; border-radius: 16px;">
+                    <div style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.5rem;"><i class="fa-solid fa-check-circle" style="color: #10b981;"></i> Completed</div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #10b981;" id="stat-completed">--</div>
+                </div>
+                <div class="glass" style="padding: 1.5rem; border-radius: 16px;">
+                    <div style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.5rem;"><i class="fa-solid fa-coins" style="color: var(--primary);"></i> Total Spent</div>
+                    <div style="font-size: 1.6rem; font-weight: 700; color: var(--primary);" id="stat-spent">--</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="glass" style="padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Quick Actions</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button onclick="showTab('marketplace')" style="padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-search"></i> Browse Crops</button>
+                    <button onclick="showTab('my-trades')" style="padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-truck"></i> Track Deliveries</button>
+                    <button onclick="showTab('quality')" style="padding: 0.8rem 1.5rem; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-star"></i> Rate Quality</button>
+                </div>
+            </div>
+
+            <!-- Auto-Deal Automation -->
+            <div class="glass" style="padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-robot" style="color: #00ffcc;"></i> Auto-Deal Automation</h3>
+                <div id="auto-rule-status" style="margin-bottom: 1rem;">
+                    <p style="color: var(--text-dim); font-size: 0.85rem;">No auto-deal rule set. Configure one below.</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-dim); display: block; margin-bottom: 0.3rem;">Crop Type</label>
+                        <select id="auto-crop" style="width: 100%; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white; box-sizing: border-box;">
+                            <option value="">Any</option>
+                            <option value="coffee">Coffee</option>
+                            <option value="maize">Maize</option>
+                            <option value="beans">Beans</option>
+                            <option value="rice">Rice</option>
+                            <option value="matooke">Matooke</option>
+                            <option value="vanilla">Vanilla</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-dim); display: block; margin-bottom: 0.3rem;">Max Price (UGX/kg)</label>
+                        <input id="auto-max-price" type="number" placeholder="0 = no limit" style="width: 100%; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-dim); display: block; margin-bottom: 0.3rem;">Max Quantity (kg)</label>
+                        <input id="auto-max-qty" type="number" placeholder="0 = no limit" style="width: 100%; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white; box-sizing: border-box;">
+                    </div>
+                </div>
+                <button onclick="saveAutoRule()" style="padding: 0.6rem 1.5rem; background: linear-gradient(135deg, #00ffcc, #00aa88); color: #020617; border: none; border-radius: 10px; cursor: pointer; font-weight: 700;">
+                    <i class="fa-solid fa-robot"></i> Enable Auto-Deal
+                </button>
+                <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.6rem;">
+                    When a farmer lists a crop matching your criteria, the system will automatically place an offer at the asking price.
+                </p>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="glass" style="padding: 1.5rem; border-radius: 16px;">
+                <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary);"></i> Recent Activity</h3>
+                <div id="recent-activity" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                    <p style="color: var(--text-dim); text-align: center; padding: 2rem;">Loading activity...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MARKETPLACE TAB ==================== -->
+        <section id="tab-marketplace" style="display: none;">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>Crop <span class="accent">Marketplace</span></h1>
+                <button onclick="loadListings()" style="padding: 0.5rem 1rem; background: var(--gradient); color: #020617; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+            </header>
+
+            <!-- Filters -->
+            <div class="glass" style="padding: 1.2rem; border-radius: 14px; margin-bottom: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: end;">
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.3rem; display: block;">Crop Type</label>
+                        <select id="filter-crop" style="width: 100%; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                            <option value="">All Crops</option>
+                            <option value="coffee">Coffee</option>
+                            <option value="maize">Maize</option>
+                            <option value="beans">Beans</option>
+                            <option value="rice">Rice</option>
+                            <option value="matooke">Matooke</option>
+                            <option value="cocoa">Cocoa</option>
+                            <option value="vanilla">Vanilla</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.3rem; display: block;">Location</label>
+                        <input id="filter-location" placeholder="e.g. Uganda" style="width: 100%; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.3rem; display: block;">Max Price/kg (UGX)</label>
+                        <input id="filter-price" type="number" placeholder="Any" style="width: 100%; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white; box-sizing: border-box;">
+                    </div>
+                    <button onclick="loadListings()" style="padding: 0.55rem 1.2rem; background: var(--gradient); color: #020617; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; height: fit-content;">
+                        <i class="fa-solid fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+
+            <!-- Listings Grid -->
+            <div id="listings-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem;">
+                <p style="color: var(--text-dim); text-align: center; padding: 3rem; grid-column: 1/-1;">Loading listings...</p>
+            </div>
+        </section>
+
+        <!-- ==================== MY TRADES TAB ==================== -->
+        <section id="tab-my-trades" style="display: none;">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>My <span class="accent">Trades</span></h1>
+                <button onclick="loadMyTrades()" style="padding: 0.5rem 1rem; background: var(--gradient); color: #020617; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+            </header>
+
+            <!-- Trade Status Filter -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                <button class="trade-filter-btn active" data-status="all" onclick="filterTrades('all', this)">All</button>
+                <button class="trade-filter-btn" data-status="ESCROWED" onclick="filterTrades('ESCROWED', this)">⏳ Escrowed</button>
+                <button class="trade-filter-btn" data-status="IN_TRANSIT" onclick="filterTrades('IN_TRANSIT', this)">🚚 In Transit</button>
+                <button class="trade-filter-btn" data-status="DELIVERED" onclick="filterTrades('DELIVERED', this)">📦 Delivered</button>
+                <button class="trade-filter-btn" data-status="COMPLETED" onclick="filterTrades('COMPLETED', this)">✅ Completed</button>
+                <button class="trade-filter-btn" data-status="DISPUTED" onclick="filterTrades('DISPUTED', this)">⚠️ Disputed</button>
+            </div>
+
+            <div id="trades-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                <p style="color: var(--text-dim); text-align: center; padding: 3rem;">Loading trades...</p>
+            </div>
+        </section>
+
+        <!-- ==================== QUALITY REVIEW TAB ==================== -->
+        <section id="tab-quality" style="display: none;">
+            <header style="margin-bottom: 2rem;">
+                <h1>Quality <span class="accent">Assessment</span></h1>
+                <p style="color: var(--text-dim); margin-top: 0.3rem;">Rate delivered crops to complete trades and release escrow payments.</p>
+            </header>
+
+            <div id="quality-trades-list" style="display: flex; flex-direction: column; gap: 1.2rem;">
+                <p style="color: var(--text-dim); text-align: center; padding: 3rem;">Loading trades awaiting review...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <style>
+        .trade-filter-btn {
+            padding: 0.4rem 0.9rem;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-dim);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .trade-filter-btn.active {
+            background: rgba(0,255,204,0.15);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .status-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-ESCROWED { background: rgba(245,158,11,0.15); color: #f59e0b; }
+        .status-IN_TRANSIT { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .status-DELIVERED { background: rgba(139,92,246,0.15); color: #a78bfa; }
+        .status-COMPLETED { background: rgba(16,185,129,0.15); color: #10b981; }
+        .status-DISPUTED { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+        .star-rating { display: inline-flex; gap: 0.2rem; cursor: pointer; }
+        .star-rating i { font-size: 1.3rem; color: rgba(255,255,255,0.2); transition: color 0.15s; }
+        .star-rating i.active { color: #f59e0b; }
+        .star-rating i:hover, .star-rating i:hover ~ i { color: #fbbf24; }
+    </style>
+
+    <script src="/static/agroagent-notifications.js"></script>
+    <script src="/static/blockchain.js"></script>
+    <script src="/static/buyer-dashboard.js"></script>
+</body>
+
+</html>

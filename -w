@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAgent Uganda | Autonomous Agri-Blockchain Ecosystem</title>
+    <meta name="description"
+        content="AgroAgent Uganda - Empowering Ugandan farmers with AI-driven insights, blockchain transparency, and autonomous market negotiations.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/shared.css">
+</head>
+
+<body>
+    <div class="glass-orb glass-orb-1"></div>
+    <div class="glass-orb glass-orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="topnav" id="topnav">
+        <a href="/home" class="brand">
+            <span class="brand-icon">🌱</span>
+            <h2>AgroAgent</h2>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/home" class="active">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li id="dash-link" style="display: none;"><a href="/dashboard">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions">
+            <a href="/login" class="btn-outline"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a href="/signup" class="btn-gradient"><i class="fa-solid fa-rocket"></i> Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="badge">
+                <i class="fa-solid fa-bolt"></i>
+                Powered by AI & Blockchain
+            </div>
+            <h1>Transforming Agriculture<br>with <span class="grad">Autonomous AI</span></h1>
+            <p>AgroAgent Uganda empowers smallholder farmers with AI-driven crop diagnostics, real-time market
+                intelligence, and blockchain-secured transactions — all in Luganda & English.</p>
+            <div class="hero-actions">
+                <a href="/signup" class="btn-gradient"><i class="fa-solid fa-rocket"></i> Get Started Free</a>
+                <a href="/about" class="btn-outline"><i class="fa-solid fa-circle-info"></i> Learn More</a>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-num">5,000+</div>
+                    <div class="stat-label">Farmers Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">12.4</div>
+                    <div class="stat-label">tCO2e Carbon Credits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">94%</div>
+                    <div class="stat-label">Disease Detection</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">A+</div>
+                    <div class="stat-label">SDG Impact Score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <h2>Our <span style="color: var(--primary);">AI Agents</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="icon">🗣️</span>
+                <h3>Linguist Agent</h3>
+                <p>Understands Luganda and English queries via text or voice. Uses NLP and fuzzy matching to deliver
+                    accurate crop advice and market data.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🛰️</span>
+                <h3>Sentinel Vision</h3>
+                <p>Satellite imagery analysis for crop health monitoring. Detects diseases, nutrient deficiencies, and
+                    yield predictions in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">📊</span>
+                <h3>Broker Negotiator</h3>
+                <p>Autonomous ML-powered price prediction and market negotiation. Finds the best deals for your harvest
+                    using real-time market intelligence.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🔗</span>
+                <h3>Trust Blockchain</h3>
+                <p>On-chain identity, escrow contracts, and decentralized governance (DAO). Every transaction is
+                    transparent and tamper-proof.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🌍</span>
+                <h3>Sustainability Impact</h3>
+                <p>Track your contribution to UN Sustainable Development Goals. Monitor carbon credits and environmental
+                    impact metrics.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🤖</span>
+                <h3>AI Assistant</h3>
+                <p>Context-aware orchestrator that routes your requests to the right agents. Get instant answers about
+                    markets, diseases, or governance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p>&copy; 2026 AgroAgent Uganda. Built for <a href="#">AI Datafest</a>. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('agro_token');
+            const user = JSON.parse(localStorage.getItem('agro_user') || 'null');
+            if (token && user) {
+                // Show dashboard link in main nav
+                document.getElementById('dash-link').style.display = 'block';
+
+                // Switch auth buttons to user actions
+                const navActions = document.getElementById('nav-actions');
+                navActions.innerHTML = `
+                    <a href="/dashboard" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                    <a href="/settings" class="btn-outline"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <button class="btn-gradient" onclick="logout()" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                `;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('agro_token');
+            localStorage.removeItem('agro_user');
+            window.location.href = '/home';
+        }
+    </script>
+</body>
+
+</html>

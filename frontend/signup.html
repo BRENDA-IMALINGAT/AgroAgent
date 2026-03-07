@@ -93,6 +93,26 @@
                     </div>
                 </div>
 
+                <div class="form-group">
+                    <label for="signup-role">I am a...</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.3rem;">
+                        <label class="role-option" id="role-farmer-label" style="display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: 12px; border: 2px solid var(--primary); background: rgba(0,255,204,0.08); cursor: pointer; transition: all 0.2s;">
+                            <input type="radio" name="role" id="role-farmer" value="farmer" checked style="accent-color: var(--primary);">
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.95rem;"><i class="fa-solid fa-seedling" style="color: var(--primary);"></i> Farmer</div>
+                                <div style="font-size: 0.75rem; color: var(--text-dim);">Sell crops, get AI insights</div>
+                            </div>
+                        </label>
+                        <label class="role-option" id="role-buyer-label" style="display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: 12px; border: 2px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.2s;">
+                            <input type="radio" name="role" id="role-buyer" value="buyer" style="accent-color: var(--primary);">
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.95rem;"><i class="fa-solid fa-cart-shopping" style="color: #3b82f6;"></i> Buyer</div>
+                                <div style="font-size: 0.75rem; color: var(--text-dim);">Browse & purchase crops</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
                 <div style="margin-bottom: 1rem;">
                     <label
                         style="font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.5;">
@@ -245,30 +265,27 @@
                 btn.innerHTML = '<span class="spinner"></span> Creating account...';
 
                 try {
-                    const res = await fetch('/api/auth/register', {
+                    const role = document.querySelector('input[name="role"]:checked').value;
+                    const res = await fetch('/api/auth/signup', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ full_name: name, email, password })
+                        body: JSON.stringify({ full_name: name, email, password, role })
                     });
                     const data = await res.json();
 
-                    if (!data.success) {
+                    if (data.status !== 'success') {
                         showError(data.error || 'Registration failed.');
                         btn.disabled = false;
                         btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
                         return;
                     }
 
-                    // Save token and user
-                    localStorage.setItem('agro_token', data.token);
-                    localStorage.setItem('agro_user', JSON.stringify(data.user));
-
                     btn.innerHTML = '<i class="fa-solid fa-check"></i> Account Created!';
-                    successMsg.textContent = 'Account created successfully! Redirecting...';
+                    successMsg.textContent = 'Account created successfully! Redirecting to login...';
                     successBox.classList.add('show');
 
                     setTimeout(() => {
-                        window.location.href = '/dashboard';
+                        window.location.href = '/login';
                     }, 1000);
 
                 } catch (err) {
@@ -283,6 +300,19 @@
                 errBox.classList.add('show');
                 successBox.classList.remove('show');
             }
+
+            // Role toggle styling
+            document.querySelectorAll('input[name="role"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    document.getElementById('role-farmer-label').style.border = '2px solid rgba(255,255,255,0.15)';
+                    document.getElementById('role-farmer-label').style.background = 'rgba(255,255,255,0.03)';
+                    document.getElementById('role-buyer-label').style.border = '2px solid rgba(255,255,255,0.15)';
+                    document.getElementById('role-buyer-label').style.background = 'rgba(255,255,255,0.03)';
+                    const sel = document.getElementById(radio.id === 'role-farmer' ? 'role-farmer-label' : 'role-buyer-label');
+                    sel.style.border = '2px solid var(--primary)';
+                    sel.style.background = 'rgba(0,255,204,0.08)';
+                });
+            });
         });
     </script>
 </body>

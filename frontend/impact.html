@@ -19,7 +19,6 @@
         <nav>
             <ul>
                 <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
-                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
                 <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
@@ -46,41 +45,35 @@
     <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
         <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
             <h1>Sustainability <span class="accent">Impact Dashboard</span></h1>
-            <span class="pill">World Bank SDG Tracker</span>
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <span class="pill">UN Sustainable Development Goals</span>
+                <button class="wallet-connect-btn btn-sm" onclick="AgroBlockchain.connectWallet()" style="background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.4rem 0.8rem; cursor: pointer;"><i class="fa-solid fa-wallet"></i> <span class="wallet-btn-label">Connect Wallet</span></button>
+            </div>
         </header>
 
         <div class="grid-3">
             <div class="card glass">
                 <h3>Zero Hunger (SDG 2)</h3>
-                <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">88.4%</div>
-                <div class="progress-bar" style="height: 6px; margin-top: 1rem;">
-                    <div class="fill" style="width: 88%"></div>
-                </div>
+                <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.5rem;">Connecting farmers to fair markets and reducing food waste through AI-matched trades.</p>
             </div>
             <div class="card glass">
                 <h3>Climate Action (SDG 13)</h3>
-                <div style="font-size: 2rem; font-weight: 800; color: var(--secondary);">74.2%</div>
-                <div class="progress-bar" style="height: 6px; margin-top: 1rem;">
-                    <div class="fill" style="width: 74%; background: var(--secondary);"></div>
-                </div>
+                <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.5rem;">Carbon credit tracking and sustainable farming practices verified on blockchain.</p>
             </div>
             <div class="card glass">
-                <h3>Responsible Consum. (SDG 12)</h3>
-                <div style="font-size: 2rem; font-weight: 800; color: #f59e0b;">96.1%</div>
-                <div class="progress-bar" style="height: 6px; margin-top: 1rem;">
-                    <div class="fill" style="width: 96%; background: #f59e0b;"></div>
-                </div>
+                <h3>Responsible Consumption (SDG 12)</h3>
+                <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.5rem;">Transparent supply chains from farm to buyer with quality verification.</p>
             </div>
         </div>
 
         <div class="grid-2" style="margin-top: 2rem;">
             <div class="card glass">
                 <h3>Eco-Compliance Radar</h3>
-                <canvas id="impact-radar" style="height: 300px;"></canvas>
+                <canvas id="impact-radar" style="height: 200px;"></canvas>
             </div>
             <div class="card glass">
                 <h3>Sustainability Benchmarks (CGIAR)</h3>
-                <canvas id="impact-bar" style="height: 300px;"></canvas>
+                <canvas id="impact-bar" style="height: 200px;"></canvas>
             </div>
         </div>
     </main>
@@ -120,6 +113,8 @@
             });
         });
     </script>
+    <script src="/static/blockchain.js"></script>
+    <script src="/static/impact-enhanced.js"></script>
 </body>
 
 </html>

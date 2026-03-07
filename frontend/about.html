@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | AgroAgent Uganda</title>
     <meta name="description"
-        content="Learn about AgroAgent Uganda — our mission, technology, and impact on Ugandan agriculture.">
+        content="AgroAgent Uganda — an autonomous agri-blockchain ecosystem using AI agents, ML models, and smart contracts.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,230 @@
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="/static/shared.css">
+    <style>
+        .slides-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), #3b82f6);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .slide-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .slide h2 {
+            font-size: 1.6rem;
+            margin: 0 0 1rem;
+            color: var(--text);
+        }
+
+        .slide h2 .accent {
+            color: var(--primary);
+        }
+
+        .slide p,
+        .slide li {
+            color: var(--text-dim);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .slide ul li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .slide ul li::before {
+            content: '\25B8';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-highlight {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .tech-card {
+            background: rgba(0, 255, 204, 0.04);
+            border: 1px solid rgba(0, 255, 204, 0.1);
+            border-radius: 14px;
+            padding: 1.3rem;
+        }
+
+        .tech-card h4 {
+            color: var(--text);
+            margin: 0 0 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tech-card p {
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .tech-card .tag {
+            display: inline-block;
+            background: rgba(0, 255, 204, 0.1);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-right: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .arch-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .arch-node {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem 1.4rem;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .arch-node .icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .arch-node h5 {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.85rem;
+        }
+
+        .arch-node p {
+            margin: 0.3rem 0 0;
+            font-size: 0.75rem;
+        }
+
+        .arch-arrow {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .contract-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .contract-table th,
+        .contract-table td {
+            padding: 0.7rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .contract-table th {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .contract-table td {
+            color: var(--text-dim);
+        }
+
+        .contract-table td a {
+            color: #818cf8;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .live-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .live-stat {
+            background: rgba(0, 255, 204, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .live-stat .val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .live-stat .lbl {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 600px) {
+            .slide { padding: 1.5rem; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .arch-flow { flex-direction: column; }
+            .arch-arrow { transform: rotate(90deg); }
+        }
+    </style>
 </head>
 
 <body>
@@ -40,88 +264,276 @@
     <!-- About Hero -->
     <section class="about-hero">
         <h1>About <span style="color: var(--primary);">AgroAgent Uganda</span></h1>
-        <p>We're building an autonomous agri-blockchain ecosystem that leverages AI agents, satellite imagery, and smart
-            contracts to transform smallholder farming in Uganda.</p>
+        <p>An autonomous agri-blockchain ecosystem powered by AI agents, machine learning, and Ethereum smart contracts — built for Ugandan smallholder farmers.</p>
     </section>
 
-    <!-- About Content -->
-    <div class="about-content">
-
-        <div class="about-block">
-            <h2><i class="fa-solid fa-bullseye" style="color: var(--primary);"></i> Our Mission</h2>
-            <p>Ugandan smallholder farmers — who make up over 70% of the country's workforce — face critical challenges:
-                unpredictable crop diseases, volatile market prices, and limited access to financial services. AgroAgent
-                Uganda was created to solve these problems through cutting-edge technology.</p>
-            <p style="margin-top: 0.8rem;">Our mission is to provide every farmer with an AI-powered assistant that
-                speaks their language, monitors their fields from space, negotiates fair market prices, and ensures
-                transparent transactions through blockchain technology.</p>
+    <!-- Live Platform Stats -->
+    <div class="slides-container" style="padding-bottom: 0;">
+        <div class="live-stats-bar" id="live-stats">
+            <div class="live-stat">
+                <div class="val" id="about-farmers">—</div>
+                <div class="lbl">Crops Listed</div>
+            </div>
+            <div class="live-stat">
+                <div class="val" id="about-trades">—</div>
+                <div class="lbl">Trades Completed</div>
+            </div>
+            <div class="live-stat">
+                <div class="val" id="about-scans">—</div>
+                <div class="lbl">Crop Health Scans</div>
+            </div>
+            <div class="live-stat">
+                <div class="val" id="about-txns">—</div>
+                <div class="lbl">Secure Transactions</div>
+            </div>
         </div>
+    </div>
 
-        <div class="about-block">
-            <h2><i class="fa-solid fa-microchip" style="color: var(--primary);"></i> Technology Stack</h2>
+    <!-- Slides -->
+    <div class="slides-container">
+
+        <!-- SLIDE 1: Problem Statement -->
+        <div class="slide">
+            <div class="slide-number">1</div>
+            <h2>Problem <span class="accent">Statement</span></h2>
+            <p>Uganda's agricultural sector — responsible for <span class="stat-highlight">70% of employment</span> and <span class="stat-highlight">24% of GDP</span> — is dominated by 7 million+ smallholder farmers who face severe, interconnected challenges that technology can address in 2026:</p>
             <ul>
-                <li><strong>Linguist Agent:</strong> NLP-powered bilingual engine supporting Luganda and English, with
-                    voice recognition and intent classification using custom ML models.</li>
-                <li><strong>Sentinel Vision:</strong> Satellite and drone imagery analysis using CNN-based models for
-                    disease detection, NDVI monitoring, and yield prediction.</li>
-                <li><strong>Broker Negotiator:</strong> ML-powered market intelligence with RandomForest price
-                    predictions, autonomous deal negotiation, and real-time inventory tracking.</li>
-                <li><strong>Trust Blockchain:</strong> Ethereum-based smart contracts for escrow payments, decentralized
-                    identity (DID), credit scoring, and on-chain governance (DAO).</li>
-                <li><strong>Impact Tracker:</strong> SDG alignment metrics, carbon credit calculations, and
-                    sustainability scoring aligned with UN frameworks.</li>
-                <li><strong>AI Orchestrator:</strong> Central assistant that routes queries to specialized agents for
-                    unified, context-aware responses.</li>
+                <li><strong>Crop Disease Devastation:</strong> Annual crop losses of <span class="stat-highlight">30–40%</span> from diseases like Coffee Leaf Rust, Banana Bacterial Wilt, and Cassava Mosaic. Farmers lack access to rapid diagnostic tools — by the time symptoms are visible, entire fields are lost.</li>
+                <li><strong>Market Information Asymmetry:</strong> Middlemen exploit price opacity, paying farmers <span class="stat-highlight">40–60% below</span> fair market value. Without real-time commodity data or negotiation support, farmers chronically undersell.</li>
+                <li><strong>Financial Exclusion:</strong> Over <span class="stat-highlight">80% of rural farmers</span> lack bank accounts, credit history, or verifiable identity. Traditional credit scoring doesn't reach them, trapping them in poverty cycles.</li>
+                <li><strong>Language Barrier:</strong> Most agricultural tools and services operate in English, while <span class="stat-highlight">11 million+</span> Ugandans primarily speak Luganda. Critical farming advice never reaches those who need it most.</li>
+                <li><strong>Trust &amp; Transparency:</strong> Opaque supply chains, unverifiable quality claims, and unreliable payment timelines erode trust between farmers and buyers — reducing trade volume and farmer income.</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Why 2026?</strong> AI capabilities (vision models, NLP), public blockchain infrastructure (cheap L2/testnets), and smartphone penetration in rural Uganda have reached the tipping point where a fully autonomous system is viable.</p>
+        </div>
+
+        <!-- SLIDE 2: Solution Description -->
+        <div class="slide">
+            <div class="slide-number">2</div>
+            <h2>Solution <span class="accent">Description</span></h2>
+            <p>AgroAgent Uganda is an <strong>autonomous multi-agent AI system</strong> integrated with Ethereum smart contracts. Instead of a single monolithic app, it deploys <strong>5 specialized AI agents</strong> that collaborate to serve farmers end-to-end:</p>
+            <ul>
+                <li><strong>Sentinel Vision Agent</strong> — A CNN-based crop disease detector using a fine-tuned <span class="stat-highlight">MobileNetV2</span> model trained on 10 disease classes (98.89% accuracy). Farmers upload a photo; Sentinel runs dual analysis: TensorFlow deep learning + OpenCV color/texture analysis. Returns disease name, severity, confidence, and actionable treatment recommendations.</li>
+                <li><strong>Broker Negotiator Agent</strong> — An ML-powered market intelligence engine using <span class="stat-highlight">RandomForest</span> price prediction and autonomous deal negotiation. Integrates real-time commodity data from Alpha Vantage, matches farmer listings with buyer demand, supports auto-deal rules, and manages the full trade lifecycle (list → offer → escrow → deliver → pay).</li>
+                <li><strong>Trust &amp; Blockchain Agent</strong> — Hybrid on-chain + ML trust scoring. A <span class="stat-highlight">GradientBoosting classifier</span> (93.81% accuracy) assesses farmer creditworthiness using 5 behavioral features. Scores are anchored on-chain via AgroIdentityV2 smart contract. Supports KYC verification, trade recording, reputation updates, and DAO governance — all as signed Ethereum transactions.</li>
+                <li><strong>Linguist Agent</strong> — Bilingual NLP engine supporting <span class="stat-highlight">Luganda &amp; English</span> with intent classification, fuzzy matching, and voice input. Custom ML model translates farmer queries into actionable requests routed to the right agent.</li>
+                <li><strong>AI Orchestrator (Chat)</strong> — Central assistant that routes natural language queries to specialized agents, maintains conversation context, and delivers unified responses across all domains (markets, diseases, governance, weather).</li>
             </ul>
         </div>
 
-        <div class="about-block">
-            <h2><i class="fa-solid fa-earth-africa" style="color: var(--primary);"></i> Impact & SDGs</h2>
-            <p>AgroAgent Uganda is aligned with the United Nations Sustainable Development Goals:</p>
-            <ul style="margin-top: 0.8rem;">
-                <li><strong>SDG 1 — No Poverty:</strong> Increasing farmer income by 20-40% through fair pricing and
-                    reduced post-harvest losses.</li>
-                <li><strong>SDG 2 — Zero Hunger:</strong> Early disease detection and yield optimization to improve food
-                    security across Uganda.</li>
-                <li><strong>SDG 13 — Climate Action:</strong> Carbon credit tracking and sustainable farming practice
-                    incentives through agroforestry programs.</li>
-                <li><strong>SDG 17 — Partnerships:</strong> Open-source technology stack for collaboration with
-                    agricultural agencies, NGOs, and government bodies.</li>
+        <!-- SLIDE 3: Architecture -->
+        <div class="slide">
+            <div class="slide-number">3</div>
+            <h2>System <span class="accent">Architecture</span></h2>
+            <p>Three-tier architecture: static frontend connected to a FastAPI backend with 5 AI agents, backed by SQLite for persistence and Ethereum (Sepolia) for trust/escrow/marketplace:</p>
+
+            <div class="arch-flow">
+                <div class="arch-node">
+                    <span class="icon">🖥️</span>
+                    <h5>Frontend</h5>
+                    <p>HTML/JS + ethers.js</p>
+                </div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">
+                    <span class="icon">⚡</span>
+                    <h5>FastAPI Server</h5>
+                    <p>Python 3.13 + Uvicorn</p>
+                </div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">
+                    <span class="icon">🤖</span>
+                    <h5>AI Agents</h5>
+                    <p>5 specialized ML agents</p>
+                </div>
+                <span class="arch-arrow">→</span>
+                <div class="arch-node">
+                    <span class="icon">🗃️</span>
+                    <h5>SQLite DB</h5>
+                    <p>Users, trades, notifications</p>
+                </div>
+            </div>
+            <div class="arch-flow" style="margin-top: 0.5rem;">
+                <div class="arch-node">
+                    <span class="icon">🔗</span>
+                    <h5>Sepolia Testnet</h5>
+                    <p>4 verified contracts</p>
+                </div>
+                <span class="arch-arrow">←</span>
+                <div class="arch-node">
+                    <span class="icon">🔐</span>
+                    <h5>web3.py / ethers.js</h5>
+                    <p>Signed transactions</p>
+                </div>
+                <span class="arch-arrow">←</span>
+                <div class="arch-node">
+                    <span class="icon">📡</span>
+                    <h5>Alchemy RPC</h5>
+                    <p>Blockchain gateway</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 1.5rem;"><strong>Data flow:</strong> All user registration, marketplace listings, trades, and notifications are persisted in SQLite. Trust scores, farmer identity, trade records, and reputation are also written to the AgroIdentityV2 contract on Sepolia. The system reads on-chain data first and falls back to ML prediction when no blockchain record exists.</p>
+        </div>
+
+        <!-- SLIDE 4: Tech Stack -->
+        <div class="slide">
+            <div class="slide-number">4</div>
+            <h2>Tech <span class="accent">Stack</span></h2>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🖥️ Frontend</h4>
+                    <p>Static HTML/CSS/JS served by FastAPI. Glassmorphism dark UI. Chart.js for real-time visualizations. ethers.js v6 for MetaMask wallet integration.</p>
+                    <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Chart.js</span><span class="tag">ethers.js v6</span>
+                </div>
+                <div class="tech-card">
+                    <h4>⚡ Backend</h4>
+                    <p>FastAPI + Uvicorn async server. Python 3.13 runtime. JWT authentication with salted SHA-256 password hashing. SQLite for persistent storage.</p>
+                    <span class="tag">FastAPI</span><span class="tag">Uvicorn</span><span class="tag">Python 3.13</span><span class="tag">SQLite</span><span class="tag">JWT</span>
+                </div>
+                <div class="tech-card">
+                    <h4>🛰️ Sentinel Agent</h4>
+                    <p>Fine-tuned MobileNetV2 (TensorFlow/Keras) on PlantVillage dataset — 10 disease classes, 98.89% accuracy. OpenCV dual analysis for color/texture verification.</p>
+                    <span class="tag">TensorFlow 2.x</span><span class="tag">Keras</span><span class="tag">MobileNetV2</span><span class="tag">OpenCV</span>
+                </div>
+                <div class="tech-card">
+                    <h4>📊 Broker Agent</h4>
+                    <p>RandomForest price prediction model (scikit-learn). Real-time commodity pricing via Alpha Vantage API. Autonomous deal matching with configurable buyer rules.</p>
+                    <span class="tag">scikit-learn</span><span class="tag">RandomForest</span><span class="tag">Alpha Vantage</span><span class="tag">joblib</span>
+                </div>
+                <div class="tech-card">
+                    <h4>🔗 Trust Agent</h4>
+                    <p>GradientBoosting classifier (93.8% accuracy, 5 features). Hybrid on-chain + ML scoring. web3.py for signed Ethereum transactions to AgroIdentityV2.</p>
+                    <span class="tag">GradientBoosting</span><span class="tag">web3.py</span><span class="tag">pandas</span><span class="tag">joblib</span>
+                </div>
+                <div class="tech-card">
+                    <h4>🔐 Blockchain</h4>
+                    <p>4 Solidity contracts on Sepolia testnet (verified on Etherscan). Hardhat development framework. Role-based access control (OpenZeppelin).</p>
+                    <span class="tag">Solidity 0.8.24</span><span class="tag">Hardhat</span><span class="tag">OpenZeppelin</span><span class="tag">Sepolia</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Smart Contracts -->
+        <div class="slide">
+            <div class="slide-number">5</div>
+            <h2>Smart <span class="accent">Contracts</span> (Deployed &amp; Verified)</h2>
+            <p>All 4 contracts are deployed on Ethereum Sepolia testnet and verified on Etherscan:</p>
+            <table class="contract-table">
+                <thead>
+                    <tr>
+                        <th>Contract</th>
+                        <th>Purpose</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AgroIdentity</strong></td>
+                        <td>Farmer DID, trust scores, KYC verification, reputation, DAO governance</td>
+                        <td><a href="https://sepolia.etherscan.io/address/0x30a2A912635F95D3fBcbA2643691816c0837f0fB" target="_blank" rel="noopener">0x30a2...f0fB</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>AgroEscrow</strong></td>
+                        <td>Holds buyer funds during trade, releases on quality confirmation</td>
+                        <td><a href="https://sepolia.etherscan.io/address/0xD1C44977214130325F6C08Fb262258EEaF811369" target="_blank" rel="noopener">0xD1C4...1369</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>AgroMarketplace</strong></td>
+                        <td>On-chain produce listings, offers, and trade settlement</td>
+                        <td><a href="https://sepolia.etherscan.io/address/0xEA582F20a99FCBe8De29b183b20Ba1B07c9FA68C" target="_blank" rel="noopener">0xEA58...A68C</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>AgriCarbonCredit</strong></td>
+                        <td>ERC-20 carbon credit tokens for sustainable farming practices</td>
+                        <td><a href="https://sepolia.etherscan.io/address/0xd898344A1F0F78dca55fE55156eA1F3Cd5dCcc58" target="_blank" rel="noopener">0xd898...cc58</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SLIDE 6: ML Models -->
+        <div class="slide">
+            <div class="slide-number">6</div>
+            <h2>Machine Learning <span class="accent">Models</span></h2>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🛰️ Sentinel Disease Model</h4>
+                    <p><strong>Architecture:</strong> MobileNetV2 (transfer learning, ImageNet weights)<br>
+                    <strong>Dataset:</strong> PlantVillage — 10 crop disease classes<br>
+                    <strong>Accuracy:</strong> 98.89% validation<br>
+                    <strong>Input:</strong> 224x224 RGB crop photos<br>
+                    <strong>Output:</strong> Disease class + confidence score</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🔗 Trust Score Model</h4>
+                    <p><strong>Algorithm:</strong> GradientBoostingClassifier (200 trees, lr=0.08)<br>
+                    <strong>Features:</strong> txn_rate, repayment, dao_activity, farm_size, tenure<br>
+                    <strong>Accuracy:</strong> 93.81% test, 93.47% 5-fold CV<br>
+                    <strong>Output:</strong> Trusted/High-Risk + probability scores<br>
+                    <strong>Top feature:</strong> repayment (58.6% importance)</p>
+                </div>
+                <div class="tech-card">
+                    <h4>📊 Broker Price Model</h4>
+                    <p><strong>Algorithm:</strong> RandomForestRegressor<br>
+                    <strong>Purpose:</strong> Crop price prediction + market trend analysis<br>
+                    <strong>Input:</strong> Crop type, region, season, volume<br>
+                    <strong>Output:</strong> Predicted price + confidence interval</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🗣️ Linguist Intent Model</h4>
+                    <p><strong>Purpose:</strong> Luganda/English intent classification<br>
+                    <strong>Input:</strong> Natural language text (bilingual)<br>
+                    <strong>Output:</strong> Intent category + language detection<br>
+                    <strong>Approach:</strong> Custom NLP pipeline with fuzzy matching</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Data & Storage -->
+        <div class="slide">
+            <div class="slide-number">7</div>
+            <h2>Data <span class="accent">&amp; Storage</span></h2>
+            <p>All system data is persisted — nothing is simulated or lost on restart:</p>
+            <ul>
+                <li><strong>SQLite (agroagent.db):</strong> Users (farmers + buyers), marketplace listings, trades (full lifecycle), notifications, buyer contacts, platform analytics counters, password resets</li>
+                <li><strong>Blockchain (Sepolia):</strong> Farmer identity &amp; verification status, trust/reputation scores (delivery, quality, communication), successful trade count, certification records, DAO proposals &amp; votes</li>
+                <li><strong>ML Model files (.joblib, .keras):</strong> Pre-trained models loaded at server startup — Sentinel (TensorFlow SavedModel), Trust (GradientBoosting joblib), Broker (RandomForest joblib), Linguist (intent model joblib)</li>
+                <li><strong>External APIs:</strong> Alpha Vantage (live commodity prices), OpenWeatherMap (weather risk data)</li>
             </ul>
+            <p style="margin-top: 1rem;">The system uses a <strong>write-through pattern</strong>: critical events (trades, listings, trust updates) are written to both SQLite and blockchain simultaneously. On-chain data is the source of truth for trust scores; SQLite is authoritative for marketplace state.</p>
         </div>
 
-        <div class="about-block">
-            <h2><i class="fa-solid fa-users" style="color: var(--primary);"></i> The Team</h2>
-            <p>AgroAgent Uganda is developed by a passionate team of Ugandan technologists, agricultural scientists, and
-                blockchain engineers — united by the vision of using technology to transform farming in East Africa.</p>
-            <p style="margin-top: 0.8rem;">Built for the <strong style="color: var(--primary);">AI Datafest Competition
-                    2026</strong>, this project represents the intersection of artificial intelligence, decentralized
-                finance, and agricultural development.</p>
-        </div>
-
-        <div class="about-block">
-            <h2><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> Contact Us</h2>
-            <p>Have questions, partnership inquiries, or want to contribute?</p>
-            <p style="margin-top: 0.5rem;">📧 Email: <a href="mailto:hello@agroagent.ug"
-                    style="color: var(--primary); text-decoration: none;">hello@agroagent.ug</a></p>
-            <p>🌐 Website: <a href="/home" style="color: var(--primary); text-decoration: none;">agroagent.ug</a></p>
+        <!-- SLIDE 8: Built For -->
+        <div class="slide">
+            <div class="slide-number">8</div>
+            <h2>Built for <span class="accent">AIFest Uganda 2026</span></h2>
+            <p>AgroAgent Uganda was built for the <strong>AI Datafest Competition 2026</strong> — demonstrating how autonomous AI agents, machine learning models, and public blockchain infrastructure can be combined to solve real agricultural challenges in East Africa.</p>
+            <p style="margin-top: 0.8rem;">The system is open-source and designed for extensibility: new agents, crops, languages, and blockchain networks can be added modularly. Every transaction is transparent, every prediction is explainable, and every farmer interaction is persisted.</p>
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <p style="color: var(--primary); font-weight: 600; font-size: 1.1rem;">
+                    <i class="fa-solid fa-seedling"></i> &nbsp; Empowering farmers with AI — one harvest at a time.
+                </p>
+                <p style="margin-top: 1rem;">
+                    📧 Contact: <a href="mailto:missardent1@gmail.com" style="color: var(--primary); text-decoration: none;">missardent1@gmail.com</a>
+                </p>
+            </div>
         </div>
 
     </div>
 
     <!-- Footer -->
     <footer class="page-footer">
-        <p>&copy; 2026 AgroAgent Uganda. Built for <a href="#">AI Datafest</a>. All rights reserved.</p>
+        <p>&copy; 2026 AgroAgent Uganda. Built for <a href="#">AIFestUG 2026</a>. All rights reserved.</p>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             const token = localStorage.getItem('agro_token');
             const user = JSON.parse(localStorage.getItem('agro_user') || 'null');
             if (token && user) {
-                // Show dashboard link in main nav
                 document.getElementById('dash-link').style.display = 'block';
-
                 const navActions = document.getElementById('nav-actions');
                 navActions.innerHTML = `
                     <a href="/dashboard" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
@@ -129,6 +541,14 @@
                     <button class="btn-gradient" onclick="logout()" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
                 `;
             }
+            try {
+                const r = await fetch('/api/platform-stats');
+                const s = await r.json();
+                document.getElementById('about-farmers').textContent = s.total_listings || 0;
+                document.getElementById('about-trades').textContent = s.total_trades || 0;
+                document.getElementById('about-scans').textContent = s.disease_scans || 0;
+                document.getElementById('about-txns').textContent = s.blockchain_txns || 0;
+            } catch(e) { console.warn('Stats unavailable', e); }
         });
         function logout() {
             localStorage.removeItem('agro_token');

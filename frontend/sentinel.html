@@ -20,11 +20,9 @@
         <nav>
             <ul>
                 <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
-                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
                 <li class="active"><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
-                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
                 <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
             </ul>
         </nav>
@@ -47,7 +45,10 @@
     <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
         <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
             <h1>Sentinel <span class="accent">Vision Hub</span></h1>
-            <span class="pill">NASA Earth Data Synchronized</span>
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <span class="pill">NASA Earth Data Synchronized</span>
+                <button class="wallet-connect-btn btn-sm" onclick="AgroBlockchain.connectWallet()" style="background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.4rem 0.8rem; cursor: pointer;"><i class="fa-solid fa-wallet"></i> <span class="wallet-btn-label">Connect Wallet</span></button>
+            </div>
         </header>
 
         <div class="card glass"
@@ -65,10 +66,45 @@
         </div>
 
         <div class="grid-2">
+            <!-- Enhanced Image Analysis Section -->
+            <div class="card glass">
+                <h3><i class="fa-solid fa-camera" style="color: var(--primary); margin-right: 0.5rem;"></i>Crop Disease Detection</h3>
+                <p style="color: var(--text-dim); margin: 0.5rem 0 1rem;">Upload images for AI-powered analysis using Azure Computer Vision</p>
+                
+                <div class="drop-zone" id="image-drop-zone" onclick="document.getElementById('image-upload').click()">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+                    <p style="margin: 0; color: var(--text); font-weight: 500;">Drag & Drop or Click to Upload</p>
+                    <p style="margin: 0.3rem 0 0; color: var(--text-dim); font-size: 0.8rem;">Supports JPG, PNG, WebP</p>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                </div>
+                
+                <div id="analysis-progress" style="display: none; margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text); font-size: 0.9rem;">Analyzing with Azure Computer Vision...</span>
+                        <span style="color: var(--primary); font-size: 0.9rem;" id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                
+                <div id="vision-result" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(0, 255, 204, 0.05); border: 1px solid rgba(0, 255, 204, 0.2); border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Detection Results</span>
+                        <span style="font-size: 0.8rem; color: var(--primary);" id="confidence-score">Confidence: --</span>
+                    </div>
+                    <div id="vision-content" style="color: var(--text);"></div>
+                </div>
+            </div>
+            
             <div class="card glass">
                 <h3>Vegetation Health Trend</h3>
-                <canvas id="ndvi-chart" style="height: 250px;"></canvas>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin: 0.3rem 0 0.5rem;">NDVI index over time — higher values (closer to 1.0) mean healthier crops.</p>
+                <canvas id="ndvi-chart" style="height: 160px;"></canvas>
             </div>
+        </div>
+        
+        <div class="grid-2">
             <div class="card glass">
                 <h3>Satellite Scan History</h3>
                 <div style="margin-top: 1rem;">
@@ -97,6 +133,7 @@
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/sentinel-enhanced.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             // Map
@@ -128,6 +165,7 @@
             });
         });
     </script>
+    <script src="/static/blockchain.js"></script>
 </body>
 
 </html>

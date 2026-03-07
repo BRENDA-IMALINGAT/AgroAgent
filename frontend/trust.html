@@ -21,11 +21,9 @@
         <nav>
             <ul>
                 <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
-                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
                 <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li class="active"><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
-                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
                 <li><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
             </ul>
         </nav>
@@ -48,31 +46,99 @@
     <main class="dashboard-content" style="margin-left: 260px; padding: 2rem; width: 100%;">
         <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
             <h1>Blockchain <span class="accent">Trust Hub</span></h1>
-            <div class="wallet-badge glass"
-                style="padding: 0.5rem 1rem; border-radius: 20px; border: 1px solid var(--primary);">
-                <i class="fa-brands fa-ethereum"></i> <span id="wallet-addr">0x7F...Agro</span>
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <div class="wallet-badge glass" style="padding: 0.5rem 1rem; border-radius: 20px; border: 1px solid var(--primary);">
+                    <i class="fa-brands fa-ethereum"></i> <span class="wallet-address-display" id="wallet-addr">Not Connected</span>
+                </div>
+                <button class="wallet-connect-btn btn-sm" onclick="AgroBlockchain.connectWallet()" style="background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); border-radius: 12px; padding: 0.4rem 0.8rem; cursor: pointer;"><i class="fa-solid fa-wallet"></i> <span class="wallet-btn-label">Connect</span></button>
             </div>
         </header>
 
+        <!-- Top Stats Row -->
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; margin-bottom:1.5rem;">
+            <div class="card glass" style="text-align:center; padding:1.2rem;">
+                <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">Trust Score</div>
+                <div id="trust-score-big" style="font-size:2.2rem; font-weight:800; color:var(--primary); text-shadow:0 0 20px var(--primary-glow); margin:0.3rem 0;">—</div>
+                <div id="trust-status" style="font-size:0.7rem; padding:0.2rem 0.6rem; border-radius:8px; display:inline-block; background:rgba(255,255,255,0.05);">Loading</div>
+            </div>
+            <div class="card glass" style="text-align:center; padding:1.2rem;">
+                <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">Credit Score</div>
+                <div id="credit-score-big" style="font-size:2.2rem; font-weight:800; color:#00ffcc; margin:0.3rem 0;">—</div>
+                <div id="credit-source" style="font-size:0.65rem; color:var(--text-dim);">—</div>
+            </div>
+            <div class="card glass" style="text-align:center; padding:1.2rem;">
+                <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">Trades</div>
+                <div id="total-trades" style="font-size:2.2rem; font-weight:800; color:#f59e0b; margin:0.3rem 0;">0</div>
+                <div style="font-size:0.65rem; color:var(--text-dim);">Successful</div>
+            </div>
+            <div class="card glass" style="text-align:center; padding:1.2rem;">
+                <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">Blockchain</div>
+                <div id="chain-status" style="font-size:1rem; font-weight:600; color:#a78bfa; margin:0.5rem 0;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                <div id="chain-label" style="font-size:0.65rem; color:var(--text-dim);">Checking...</div>
+            </div>
+        </div>
+
         <div class="grid-2">
             <div class="card glass">
-                <h3>On-chain Reputation Growth</h3>
-                <canvas id="reputation-chart" style="height: 180px;"></canvas>
+                <h3><i class="fa-solid fa-chart-line" style="color:var(--primary);"></i> Reputation Breakdown</h3>
+                <canvas id="reputation-chart" style="height: 200px;"></canvas>
             </div>
             <div class="card glass">
-                <h3>On-chain Credit Score</h3>
-                <div
-                    style="height: 150px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
-                    <div id="credit-score-big"
-                        style="font-size: 3rem; font-weight: 800; color: var(--primary); text-shadow: 0 0 20px var(--primary-glow);">
-                        842</div>
-                    <div style="font-size: 0.8rem; color: var(--text-dim);">Based on World Bank & UCI Benchmarks</div>
+                <h3><i class="fa-solid fa-brain" style="color:#f59e0b;"></i> ML Risk Assessment</h3>
+                <div id="ml-assessment" style="padding:1rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <span style="color:var(--text-dim);">Model Prediction</span>
+                        <span id="ml-prediction" style="font-weight:600;">—</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <span style="color:var(--text-dim);">Confidence</span>
+                        <span id="ml-confidence" style="font-weight:600;">—</span>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:0.8rem; margin-top:0.5rem;">
+                        <div style="font-size:0.75rem; color:var(--text-dim); margin-bottom:0.5rem;">Feature Weights</div>
+                        <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                            <span class="tag" style="background:rgba(139,92,246,0.2); color:#a78bfa; padding:0.2rem 0.5rem; border-radius:6px; font-size:0.7rem;">Repayment 58.6%</span>
+                            <span class="tag" style="background:rgba(0,255,204,0.15); color:#00ffcc; padding:0.2rem 0.5rem; border-radius:6px; font-size:0.7rem;">Txn Rate 27.5%</span>
+                            <span class="tag" style="background:rgba(245,158,11,0.2); color:#f59e0b; padding:0.2rem 0.5rem; border-radius:6px; font-size:0.7rem;">Tenure 7.6%</span>
+                            <span class="tag" style="background:rgba(255,255,255,0.1); color:var(--text-dim); padding:0.2rem 0.5rem; border-radius:6px; font-size:0.7rem;">DAO 3.9%</span>
+                            <span class="tag" style="background:rgba(255,255,255,0.1); color:var(--text-dim); padding:0.2rem 0.5rem; border-radius:6px; font-size:0.7rem;">Farm 2.5%</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="card glass" style="margin-top: 2rem;">
-            <h3>Active DAO Proposals</h3>
+        <!-- Reputation Factors -->
+        <div class="card glass" style="margin-top:1.5rem;">
+            <h3><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Reputation Factors</h3>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1rem;">
+                <div style="text-align:center;">
+                    <div style="font-size:0.75rem; color:var(--text-dim);">Delivery</div>
+                    <div id="delivery-score" style="font-size:1.8rem; font-weight:700; color:#22c55e;">—</div>
+                    <div style="background:rgba(34,197,94,0.1); height:6px; border-radius:3px; margin-top:0.5rem;">
+                        <div id="delivery-bar" style="background:#22c55e; height:100%; border-radius:3px; width:0%; transition:width 0.6s;"></div>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:0.75rem; color:var(--text-dim);">Quality</div>
+                    <div id="quality-score" style="font-size:1.8rem; font-weight:700; color:#3b82f6;">—</div>
+                    <div style="background:rgba(59,130,246,0.1); height:6px; border-radius:3px; margin-top:0.5rem;">
+                        <div id="quality-bar" style="background:#3b82f6; height:100%; border-radius:3px; width:0%; transition:width 0.6s;"></div>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:0.75rem; color:var(--text-dim);">Communication</div>
+                    <div id="comm-score" style="font-size:1.8rem; font-weight:700; color:#a78bfa;">—</div>
+                    <div style="background:rgba(167,139,250,0.1); height:6px; border-radius:3px; margin-top:0.5rem;">
+                        <div id="comm-bar" style="background:#a78bfa; height:100%; border-radius:3px; width:0%; transition:width 0.6s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAO Proposals -->
+        <div class="card glass" style="margin-top: 1.5rem;">
+            <h3><i class="fa-solid fa-gavel" style="color:#a78bfa;"></i> Active DAO Proposals</h3>
             <div id="dao-list" style="margin-top: 1rem;">
                 <!-- Dynamically populated -->
             </div>
@@ -80,49 +146,168 @@
     </main>
 
     <script>
-        document.addEventListener('DOMContentLoaded', async () => {
-            // Chart
-            const rCtx = document.getElementById('reputation-chart').getContext('2d');
-            new Chart(rCtx, {
-                type: 'line',
+        let reputationChart = null;
+
+        async function loadTrustData() {
+            const user = JSON.parse(localStorage.getItem('agro_user') || '{}');
+            const farmerId = user.id ? `farmer_${user.id}` : 'farmer_001';
+
+            try {
+                const res = await fetch(`/trust/credit-score/${farmerId}`);
+                const data = await res.json();
+
+                // Trust score
+                const trustScore = Math.round(data.on_chain_score || 0);
+                document.getElementById('trust-score-big').textContent = trustScore;
+                const statusEl = document.getElementById('trust-status');
+                if (data.status === 'verified') {
+                    statusEl.textContent = '✅ Verified';
+                    statusEl.style.background = 'rgba(34,197,94,0.15)';
+                    statusEl.style.color = '#22c55e';
+                } else {
+                    statusEl.textContent = '⚠️ Unverified';
+                    statusEl.style.background = 'rgba(245,158,11,0.15)';
+                    statusEl.style.color = '#f59e0b';
+                }
+
+                // Credit score
+                document.getElementById('credit-score-big').textContent = data.credit_score || 500;
+                document.getElementById('credit-source').textContent = data.source || 'Off-chain';
+
+                // Trades
+                document.getElementById('total-trades').textContent = data.factors?.successful_trades || 0;
+
+                // Blockchain status
+                const chainEl = document.getElementById('chain-status');
+                const chainLabel = document.getElementById('chain-label');
+                if (data.blockchain_synced) {
+                    chainEl.innerHTML = '<i class="fa-solid fa-link" style="color:#22c55e;"></i>';
+                    chainLabel.textContent = data.source?.includes('On-Chain') ? 'Sepolia Synced' : 'Contracts Deployed';
+                } else {
+                    chainEl.innerHTML = '<i class="fa-solid fa-unlink" style="color:#ef4444;"></i>';
+                    chainLabel.textContent = 'Not Deployed';
+                }
+
+                // Reputation factors
+                const factors = data.factors || {};
+                const d = factors.delivery_score || 85;
+                const q = factors.quality_score || 80;
+                const c = factors.communication_score || 75;
+                document.getElementById('delivery-score').textContent = Math.round(d);
+                document.getElementById('quality-score').textContent = Math.round(q);
+                document.getElementById('comm-score').textContent = Math.round(c);
+                document.getElementById('delivery-bar').style.width = d + '%';
+                document.getElementById('quality-bar').style.width = q + '%';
+                document.getElementById('comm-bar').style.width = c + '%';
+
+                // Update reputation chart
+                updateReputationChart(d, q, c);
+
+                // ML assessment
+                if (data.ml_confidence) {
+                    document.getElementById('ml-confidence').textContent = (data.ml_confidence * 100).toFixed(1) + '%';
+                    document.getElementById('ml-prediction').textContent = trustScore > 600 ? '✅ Trusted' : '⚠️ High Risk';
+                    document.getElementById('ml-prediction').style.color = trustScore > 600 ? '#22c55e' : '#ef4444';
+                }
+            } catch (e) {
+                console.log('Trust data fetch error:', e);
+            }
+
+            // Also try ML predict endpoint
+            try {
+                const mlRes = await fetch('/trust/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ txn_rate: 0.85, repayment: 1, dao_activity: 10, farm_size: 2.5, tenure: 4 })
+                });
+                const mlData = await mlRes.json();
+                if (mlData.confidence) {
+                    document.getElementById('ml-confidence').textContent = (mlData.confidence * 100).toFixed(1) + '%';
+                    document.getElementById('ml-prediction').textContent = mlData.label === 1 ? '✅ Trusted' : '⚠️ High Risk';
+                    document.getElementById('ml-prediction').style.color = mlData.label === 1 ? '#22c55e' : '#ef4444';
+                }
+            } catch (e) {}
+        }
+
+        function updateReputationChart(delivery, quality, communication) {
+            const ctx = document.getElementById('reputation-chart').getContext('2d');
+            if (reputationChart) reputationChart.destroy();
+            reputationChart = new Chart(ctx, {
+                type: 'radar',
                 data: {
-                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+                    labels: ['Delivery', 'Quality', 'Communication'],
                     datasets: [{
-                        label: 'Points',
-                        data: [400, 550, 680, 720, 842],
+                        label: 'Reputation',
+                        data: [delivery, quality, communication],
                         borderColor: '#00ffcc',
-                        backgroundColor: 'rgba(0, 255, 204, 0.1)',
-                        fill: true
+                        backgroundColor: 'rgba(0, 255, 204, 0.15)',
+                        pointBackgroundColor: '#00ffcc',
+                        pointBorderColor: '#fff',
+                        borderWidth: 2
                     }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { display: false },
+                            pointLabels: { color: 'rgba(255,255,255,0.6)', font: { size: 12 } }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
                 }
             });
+        }
 
-            const res = await fetch('/dao/proposals');
-            const data = await res.json();
-            const container = document.getElementById('dao-list');
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load trust data
+            await loadTrustData();
 
-            data.proposals.forEach(p => {
-                const div = document.createElement('div');
-                div.className = 'activity-item';
-                div.style.padding = '1rem';
-                div.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
-                div.style.display = 'flex';
-                div.style.justifyContent = 'space-between';
-                div.style.alignItems = 'center';
-                div.innerHTML = `
-                    <div style="flex:1;">
-                        <p><strong>${p.title}</strong></p>
-                        <p style="font-size:0.8rem; color:var(--text-dim);">${p.description}</p>
-                    </div>
-                    <div style="display:flex; gap:0.5rem;">
-                        <button class="btn-sm" style="background:var(--primary); border:none; border-radius:8px; padding:0.4rem 0.8rem; cursor:pointer;">Vote Yes</button>
-                        <button class="btn-sm" style="background:rgba(255,255,255,0.1); color:#fff; border:none; border-radius:8px; padding:0.4rem 0.8rem; cursor:pointer;">Vote No</button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
+            // DAO proposals
+            try {
+                const res = await fetch('/dao/proposals');
+                const data = await res.json();
+                const container = document.getElementById('dao-list');
+
+                data.proposals.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'activity-item';
+                    div.style.cssText = 'padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; align-items:center;';
+                    div.innerHTML = `
+                        <div style="flex:1;">
+                            <p><strong>${p.title}</strong></p>
+                            <p style="font-size:0.8rem; color:var(--text-dim);">${p.description}</p>
+                        </div>
+                        <div style="display:flex; gap:0.5rem;">
+                            <button class="btn-sm" style="background:var(--primary); border:none; border-radius:8px; padding:0.4rem 0.8rem; cursor:pointer;" onclick="castVote(${p.id}, true)">Vote Yes</button>
+                            <button class="btn-sm" style="background:rgba(255,255,255,0.1); color:#fff; border:none; border-radius:8px; padding:0.4rem 0.8rem; cursor:pointer;" onclick="castVote(${p.id}, false)">Vote No</button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (e) {}
         });
+
+        async function castVote(proposalId, support) {
+            const user = JSON.parse(localStorage.getItem('agro_user') || '{}');
+            const res = await fetch('/dao/vote', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ proposal_id: proposalId, voter_id: user.username || 'anon', support })
+            });
+            const data = await res.json();
+            if (data.status === 'voted') {
+                if (typeof agroNotifications !== 'undefined') agroNotifications.show('Vote Cast', `Voted ${support ? 'Yes' : 'No'} on proposal #${proposalId}`, 'success');
+                await loadTrustData();
+            } else {
+                alert(data.error || 'Vote failed');
+            }
+        }
     </script>
+    <script src="/static/blockchain.js"></script>
+    <script src="/static/agroagent-notifications.js"></script>
 </body>
 
 </html>

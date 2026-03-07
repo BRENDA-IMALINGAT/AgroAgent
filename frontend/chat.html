@@ -7,7 +7,7 @@
     <title>AI Assistant | AgroAgent Uganda</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/static/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body class="dark-mode" style="display: flex;">
@@ -19,11 +19,9 @@
         <nav>
             <ul>
                 <li><a href="/dashboard"><i class="fa-solid fa-house"></i> Overview</a></li>
-                <li><a href="/linguist"><i class="fa-solid fa-microphone-lines"></i> Linguist Hub</a></li>
                 <li><a href="/sentinel"><i class="fa-solid fa-eye"></i> Sentinel Vision</a></li>
                 <li><a href="/broker"><i class="fa-solid fa-handshake"></i> Broker Negotiator</a></li>
                 <li><a href="/trust"><i class="fa-solid fa-shield-halved"></i> Trust Blockchain</a></li>
-                <li><a href="/impact"><i class="fa-solid fa-earth-africa"></i> Sustainability</a></li>
                 <li class="active"><a href="/chat"><i class="fa-solid fa-robot"></i> AI Assistant</a></li>
             </ul>
         </nav>
@@ -45,47 +43,74 @@
 
     <main class="dashboard-content"
         style="margin-left: 260px; padding: 2rem; width: 100%; display: flex; flex-direction: column;">
-        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-            <h1>Super Agent <span class="accent">Orchestrator</span></h1>
-            <span class="pill">Cross-Domain Reasoning Active</span>
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h1>AI Assistant <span class="accent">+ Linguist</span></h1>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <!-- Language Toggle -->
+                <div id="lang-toggle" style="display: flex; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12);">
+                    <button onclick="setLanguage('English')" id="lang-en" style="padding: 0.5rem 1rem; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; background: var(--gradient); color: #020617; transition: all 0.2s;">🇬🇧 English</button>
+                    <button onclick="setLanguage('Luganda')" id="lang-lg" style="padding: 0.5rem 1rem; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; background: transparent; color: var(--text-dim); transition: all 0.2s;">🇺🇬 Luganda</button>
+                </div>
+                <span class="pill">Bilingual AI Active</span>
+            </div>
         </header>
 
-        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; flex: 1;">
+        <div style="display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem; flex: 1; min-height: 0;">
+            <!-- Chat Area -->
             <div class="card glass" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
                 <div id="chat-messages"
-                    style="flex:1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
+                    style="flex:1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem;">
                     <div class="msg bot"
-                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; align-self: flex-start; max-width: 80%;">
-                        System initialized. I have access to Sentinel (GIS), Broker (Markets), and Trust (Blockchain)
-                        modules. How can I assist?
+                        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; align-self: flex-start; max-width: 85%;">
+                        <div style="font-size: 0.7rem; color: var(--primary); margin-bottom: 0.3rem; font-weight: 600;">🤖 AgroAgent</div>
+                        Welcome! I'm your AI farming assistant with <strong>Linguist intelligence</strong>. I can help in <strong>English</strong> or <strong>Luganda</strong>.<br><br>
+                        Ask me about: 📊 Crop prices • 🌿 Disease diagnosis • 🧪 Farm inputs • ☀️ Weather • 🗳️ DAO proposals • 🔗 Trust score
                     </div>
                 </div>
-                <div style="padding: 1.5rem; border-top: 1px solid var(--glass-border); display: flex; gap: 1rem;">
-                    <input type="text" id="user-input" placeholder="Type complex analytical query..."
-                        style="flex:1; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1rem; color: white; outline: none;">
+                <!-- Input Bar -->
+                <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--glass-border); display: flex; gap: 0.8rem; align-items: center;">
+                    <button id="voice-btn" onclick="toggleVoiceRecording()" title="Record voice message"
+                        style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; color: var(--primary); font-size: 1.1rem; flex-shrink: 0; transition: all 0.2s;">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <input type="text" id="user-input" placeholder="Ask anything about farming..."
+                        style="flex:1; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 0.85rem 1rem; color: white; outline: none; font-size: 0.95rem;">
                     <button id="send-btn"
-                        style="background: var(--gradient); border: none; border-radius: 12px; width: 50px; cursor: pointer; color: black;"><i
+                        style="background: var(--gradient); border: none; border-radius: 10px; width: 44px; height: 44px; cursor: pointer; color: black; font-size: 1rem; flex-shrink: 0;"><i
                             class="fa-solid fa-paper-plane"></i></button>
                 </div>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 2rem;">
-                <div class="card glass">
-                    <h3>Orchestration Load</h3>
-                    <canvas id="load-chart" style="height: 150px;"></canvas>
-                </div>
-                <div class="card glass">
-                    <h3>Agent Status</h3>
-                    <div style="margin-top: 1rem; font-size: 0.85rem;">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                            <span>Sentinel</span> <span style="color: var(--primary);">ACTIVE</span>
+            <!-- Side Panels -->
+            <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+
+                <div class="card glass" style="padding: 1.2rem;">
+                    <h4 style="margin: 0 0 0.8rem 0; font-size: 0.95rem;">What I Can Help With</h4>
+                    <div style="font-size: 0.8rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                            <span>🗣️ Language</span> <span style="color: var(--primary);">Luganda & English</span>
                         </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                            <span>Broker</span> <span style="color: var(--primary);">ACTIVE</span>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                            <span>🛰️ Crop Health</span> <span style="color: var(--primary);">Disease Detection</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                            <span>💰 Prices</span> <span style="color: var(--primary);">Market Forecasts</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                            <span>🔗 Trust</span> <span style="color: var(--primary);">Reputation Scores</span>
                         </div>
                         <div style="display: flex; justify-content: space-between;">
-                            <span>Trust</span> <span style="color: var(--primary);">SYNCING</span>
+                            <span>🗳️ Community</span> <span style="color: var(--primary);">DAO Voting</span>
                         </div>
+                    </div>
+                </div>
+                <div class="card glass" style="padding: 1.2rem;">
+                    <h4 style="margin: 0 0 0.6rem 0; font-size: 0.95rem;">Quick Prompts</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                        <button onclick="quickPrompt('What is the price of coffee?')" style="padding: 0.5rem 0.7rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text-dim); cursor: pointer; font-size: 0.78rem; text-align: left;">📊 Coffee price forecast</button>
+                        <button onclick="quickPrompt('My maize leaves have yellow spots')" style="padding: 0.5rem 0.7rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text-dim); cursor: pointer; font-size: 0.78rem; text-align: left;">🌿 Diagnose crop disease</button>
+                        <button onclick="quickPrompt('Ebirime byange birina obulwadde')" style="padding: 0.5rem 0.7rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text-dim); cursor: pointer; font-size: 0.78rem; text-align: left;">🇺🇬 Luganda: Crop disease</button>
+                        <button onclick="quickPrompt('What fertilizer should I use?')" style="padding: 0.5rem 0.7rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text-dim); cursor: pointer; font-size: 0.78rem; text-align: left;">🧪 Input recommendations</button>
                     </div>
                 </div>
             </div>
@@ -93,72 +118,156 @@
     </main>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const ctx = document.getElementById('load-chart').getContext('2d');
-            new Chart(ctx, {
-                type: 'polarArea',
-                data: {
-                    labels: ['Sentinel', 'Broker', 'Trust', 'Linguist'],
-                    datasets: [{
-                        data: [11, 16, 7, 14],
-                        backgroundColor: ['rgba(0,255,204,0.5)', 'rgba(59,130,246,0.5)', 'rgba(139,92,246,0.5)', 'rgba(245,158,11,0.5)']
-                    }]
-                },
-                options: { plugins: { legend: { display: false } }, scales: { r: { grid: { color: 'rgba(255,255,255,0.1)' } } } }
-            });
+        let currentLang = 'English';
+        let isRecording = false;
+        let mediaRecorder = null;
 
-            const sendBtn = document.getElementById('send-btn');
-            const input = document.getElementById('user-input');
+        function setLanguage(lang) {
+            currentLang = lang;
+            const enBtn = document.getElementById('lang-en');
+            const lgBtn = document.getElementById('lang-lg');
+            if (lang === 'English') {
+                enBtn.style.background = 'var(--gradient)';
+                enBtn.style.color = '#020617';
+                lgBtn.style.background = 'transparent';
+                lgBtn.style.color = 'var(--text-dim)';
+                document.getElementById('user-input').placeholder = 'Ask anything about farming...';
+            } else {
+                lgBtn.style.background = 'var(--gradient)';
+                lgBtn.style.color = '#020617';
+                enBtn.style.background = 'transparent';
+                enBtn.style.color = 'var(--text-dim)';
+                document.getElementById('user-input').placeholder = 'Buuza ekintu kyonna ku by\'obulimi...';
+            }
+        }
+
+        function quickPrompt(text) {
+            document.getElementById('user-input').value = text;
+            sendQuery();
+        }
+
+        function addMessage(text, isUser) {
             const messages = document.getElementById('chat-messages');
+            const msg = document.createElement('div');
+            if (isUser) {
+                msg.style.cssText = "background: var(--gradient); padding: 0.9rem 1.1rem; border-radius: 15px; align-self: flex-end; max-width: 80%; color: #020617; font-weight: 500;";
+            } else {
+                msg.style.cssText = "background: rgba(255,255,255,0.05); padding: 1rem 1.1rem; border-radius: 15px; align-self: flex-start; max-width: 85%;";
+            }
+            msg.innerHTML = text;
+            messages.appendChild(msg);
+            messages.scrollTop = messages.scrollHeight;
+            return msg;
+        }
 
-            sendBtn.onclick = async () => {
-                const query = input.value.trim();
-                if (!query) return;
+        async function sendQuery() {
+            const input = document.getElementById('user-input');
+            const query = input.value.trim();
+            if (!query) return;
 
-                // Add User Message
-                const userMsg = document.createElement('div');
-                userMsg.style.cssText = "background: var(--gradient); padding: 1rem; border-radius: 15px; align-self: flex-end; max-width: 80%; color: black; font-weight: 500; margin-bottom: 0.5rem;";
-                userMsg.textContent = query;
-                messages.appendChild(userMsg);
-                input.value = '';
-                messages.scrollTop = messages.scrollHeight;
+            addMessage(query, true);
+            input.value = '';
 
-                // Add Loading Indicator
-                const botMsg = document.createElement('div');
-                botMsg.style.cssText = "background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; align-self: flex-start; max-width: 80%; margin-bottom: 0.5rem;";
-                botMsg.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Reasoning...';
-                messages.appendChild(botMsg);
-                messages.scrollTop = messages.scrollHeight;
+            const botMsg = addMessage('<i class="fa-solid fa-circle-notch fa-spin" style="color: var(--primary);"></i> ' + (currentLang === 'Luganda' ? 'Nlowooza...' : 'Thinking...'), false);
 
-                try {
-                    const params = new URLSearchParams({
-                        query: query,
-                        farmer_id: "demo_farmer"
-                    });
-                    const res = await fetch(`/chat/query?${params}`, { method: 'POST' });
-                    const data = await res.json();
+            try {
+                const params = new URLSearchParams({ query: query, farmer_id: 'demo_farmer', lang: currentLang });
+                const res = await fetch('/chat/query?' + params.toString(), { method: 'POST' });
+                const data = await res.json();
 
-                    if (data.response) {
-                        // Standardize links/bolding
-                        let formatted = data.response
-                            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                            .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: var(--primary);">$1</a>')
-                            .replace(/\n/g, '<br>');
-                        botMsg.innerHTML = formatted;
-                    } else {
-                        botMsg.textContent = "I'm currently recalibrating my neural paths. Please try again soon.";
+                if (data.response && typeof data.response === 'string') {
+                    let formatted = data.response
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: var(--primary);">$1</a>')
+                        .replace(/\n/g, '<br>');
+
+                    let label = '<div style="font-size: 0.7rem; color: var(--primary); margin-bottom: 0.3rem; font-weight: 600;">🤖 AgroAgent';
+                    if (data.intent && data.intent !== 'general' && data.intent !== 'greeting') {
+                        const intentIcons = { market: '📊', disease: '🌿', inputs: '🧪', dao: '🗳️', trust: '🔗', weather: '☀️' };
+                        label += ' • ' + (intentIcons[data.intent] || '') + ' ' + data.intent;
                     }
-                } catch (e) {
-                    botMsg.textContent = "Connection to orchestrator lost. Retrying...";
-                }
-                messages.scrollTop = messages.scrollHeight;
-            };
+                    if (data.language) {
+                        label += ' • ' + (data.language === 'Luganda' ? '🇺🇬' : '🇬🇧') + ' ' + data.language;
+                    }
+                    label += '</div>';
 
-            input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') sendBtn.click();
-            });
+                    botMsg.innerHTML = label + formatted;
+                } else if (data.response && data.response.message) {
+                    botMsg.innerHTML = '<div style="font-size: 0.7rem; color: var(--primary); margin-bottom: 0.3rem; font-weight: 600;">🤖 AgroAgent</div>' + data.response.message;
+                } else {
+                    botMsg.textContent = currentLang === 'Luganda' ? 'Nsonyiwa, sigenze kusobola kukuddamu. Gezaako nate.' : "Sorry, I couldn't process that. Please try again.";
+                }
+            } catch (e) {
+                botMsg.innerHTML = '<span style="color: #ef4444;">❌ ' + (currentLang === 'Luganda' ? 'Ennyunzi tetukasobola. Gezaako nate.' : 'Connection error. Please check your connection and try again.') + '</span>';
+            }
+        }
+
+        async function toggleVoiceRecording() {
+            const voiceBtn = document.getElementById('voice-btn');
+
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    const chunks = [];
+
+                    mediaRecorder.addEventListener('dataavailable', e => chunks.push(e.data));
+                    mediaRecorder.addEventListener('stop', async () => {
+                        stream.getTracks().forEach(t => t.stop());
+                        const audioBlob = new Blob(chunks, { type: 'audio/wav' });
+
+                        addMessage('🎤 ' + (currentLang === 'Luganda' ? 'Eddoboozi lyo...' : 'Voice message...'), true);
+                        const botMsg = addMessage('<i class="fa-solid fa-circle-notch fa-spin" style="color: var(--primary);"></i> Processing voice...', false);
+
+                        try {
+                            const formData = new FormData();
+                            formData.append('file', audioBlob, 'voice.wav');
+                            formData.append('lang', currentLang);
+                            formData.append('session_id', 'chat_voice');
+
+                            const res = await fetch('/linguist/voice-note', { method: 'POST', body: formData });
+                            const data = await res.json();
+
+                            let html = '<div style="font-size: 0.7rem; color: var(--primary); margin-bottom: 0.3rem; font-weight: 600;">🤖 AgroAgent • 🎤 Voice</div>';
+                            if (data.transcription) {
+                                html += '<div style="padding: 0.5rem; background: rgba(0,255,204,0.05); border-radius: 6px; border-left: 2px solid var(--primary); margin-bottom: 0.5rem; font-size: 0.85rem;"><em>"' + data.transcription + '"</em></div>';
+                            }
+                            if (data.results && data.results.response) {
+                                html += data.results.response;
+                            }
+                            botMsg.innerHTML = html;
+                        } catch (e) {
+                            botMsg.innerHTML = '<span style="color: #ef4444;">❌ Voice processing failed. Try typing your question instead.</span>';
+                        }
+                    });
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    voiceBtn.innerHTML = '<i class="fa-solid fa-stop"></i>';
+                    voiceBtn.style.background = '#ef4444';
+                    voiceBtn.style.color = 'white';
+                    voiceBtn.style.animation = 'pulse-status 1s infinite';
+                } catch (err) {
+                    alert('Microphone access is required for voice input. Please allow microphone permissions.');
+                }
+            } else {
+                if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+                isRecording = false;
+                voiceBtn.innerHTML = '<i class="fa-solid fa-microphone"></i>';
+                voiceBtn.style.background = 'rgba(255,255,255,0.08)';
+                voiceBtn.style.color = 'var(--primary)';
+                voiceBtn.style.animation = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Send button
+            document.getElementById('send-btn').onclick = sendQuery;
+            document.getElementById('user-input').addEventListener('keypress', e => { if (e.key === 'Enter') sendQuery(); });
         });
     </script>
+    <script src="/static/blockchain.js"></script>
+    <script src="/static/chat-enhanced.js"></script>
 </body>
 
 </html>

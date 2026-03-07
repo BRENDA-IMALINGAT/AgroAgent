@@ -53,20 +53,20 @@
             </div>
             <div class="stats-row">
                 <div class="stat-item">
-                    <div class="stat-num">5,000+</div>
-                    <div class="stat-label">Farmers Served</div>
+                    <div class="stat-num" id="hero-farmers">—</div>
+                    <div class="stat-label">Crops Listed</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-num">12.4</div>
-                    <div class="stat-label">tCO2e Carbon Credits</div>
+                    <div class="stat-num" id="hero-trades">—</div>
+                    <div class="stat-label">Trades Completed</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-num">94%</div>
-                    <div class="stat-label">Disease Detection</div>
+                    <div class="stat-num" id="hero-detections">—</div>
+                    <div class="stat-label">Crop Health Scans</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-num">A+</div>
-                    <div class="stat-label">SDG Impact Score</div>
+                    <div class="stat-num" id="hero-blockchain">—</div>
+                    <div class="stat-label">Secure Transactions</div>
                 </div>
             </div>
         </div>
@@ -101,10 +101,10 @@
                     transparent and tamper-proof.</p>
             </div>
             <div class="feature-card">
-                <span class="icon">🌍</span>
-                <h3>Sustainability Impact</h3>
-                <p>Track your contribution to UN Sustainable Development Goals. Monitor carbon credits and environmental
-                    impact metrics.</p>
+                <span class="icon">🛒</span>
+                <h3>Buyer Marketplace</h3>
+                <p>Connect directly with verified buyers. Browse live produce listings, negotiate prices, and close
+                    deals — all secured through blockchain escrow.</p>
             </div>
             <div class="feature-card">
                 <span class="icon">🤖</span>
@@ -117,25 +117,34 @@
 
     <!-- Footer -->
     <footer class="page-footer">
-        <p>&copy; 2026 AgroAgent Uganda. Built for <a href="#">AI Datafest</a>. All rights reserved.</p>
+        <p>&copy; 2026 AgroAgent Uganda. Built for <a href="#">AIFestUG 2026</a>. All rights reserved.</p>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             const token = localStorage.getItem('agro_token');
             const user = JSON.parse(localStorage.getItem('agro_user') || 'null');
             if (token && user) {
-                // Show dashboard link in main nav
                 document.getElementById('dash-link').style.display = 'block';
-
-                // Switch auth buttons to user actions
+                const dashUrl = user.role === 'buyer' ? '/buyer-dashboard' : '/dashboard';
                 const navActions = document.getElementById('nav-actions');
                 navActions.innerHTML = `
-                    <a href="/dashboard" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                    <a href="${dashUrl}" class="btn-outline"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
                     <a href="/settings" class="btn-outline"><i class="fa-solid fa-gear"></i> Settings</a>
                     <button class="btn-gradient" onclick="logout()" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
                 `;
+                const dashLink = document.getElementById('dash-link');
+                if (dashLink) dashLink.querySelector('a').href = dashUrl;
             }
+            // Fetch real platform stats
+            try {
+                const r = await fetch('/api/platform-stats');
+                const s = await r.json();
+                document.getElementById('hero-farmers').textContent = s.total_listings || 0;
+                document.getElementById('hero-trades').textContent = s.total_trades || 0;
+                document.getElementById('hero-detections').textContent = s.disease_scans || 0;
+                document.getElementById('hero-blockchain').textContent = s.blockchain_txns || 0;
+            } catch(e) { console.warn('Stats unavailable', e); }
         });
 
         function logout() {
@@ -144,6 +153,7 @@
             window.location.href = '/home';
         }
     </script>
+    <script src="/static/blockchain.js"></script>
 </body>
 
 </html>
