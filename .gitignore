@@ -75,6 +75,13 @@ backend/models/*.keras
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
 
+# Development guide / demo / test scripts (not for production)
+farmer_workflow_demo.py
+test_autonomous_broker.py
+backend/test_broker_server.py
+backend/reset_passwords.py
+backend/training/
+
 # Large media / demo files
 *.webp
 *.mp4
