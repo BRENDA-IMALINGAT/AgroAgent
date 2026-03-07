@@ -87,9 +87,14 @@ async def serve_chat():
 
 # ==================== CORS ====================
 
+_render_url = os.getenv("RENDER_EXTERNAL_URL", "")
+_allowed_origins = ["http://localhost:8000", "http://127.0.0.1:8000"]
+if _render_url:
+    _allowed_origins.append(_render_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

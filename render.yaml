@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: agroagent-uganda
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python build_models.py
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_PORT
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: IDENTITY_CONTRACT
+        sync: false
+    disk:
+      name: agroagent-data
+      mountPath: /data
+      sizeGB: 1

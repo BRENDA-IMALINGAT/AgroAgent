@@ -12,7 +12,9 @@ import os
 import time
 from datetime import datetime, timedelta
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agroagent.db")
+# On Render, use the persistent disk mounted at /data; local dev uses the backend dir
+_data_dir = "/data" if os.path.isdir("/data") else os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(_data_dir, "agroagent.db")
 JWT_SECRET = os.getenv("JWT_SECRET", "agroagent-uganda-secret-key-2026")
 TOKEN_EXPIRY_HOURS = 24
 

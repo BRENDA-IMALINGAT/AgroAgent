@@ -65,7 +65,7 @@ Thumbs.db
 *.md
 !README.md
 
-# ML Models (large binary files — store via DVC or cloud storage)
+# ML Models (large binary files — generated at build time by build_models.py)
 backend/models/*.joblib
 backend/models/*.keras
 # Keep JSON configs like class names
