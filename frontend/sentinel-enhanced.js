@@ -154,5 +154,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    console.log('Sentinel Vision Enhanced UI Loaded - Real Image Analysis Active');
 });
